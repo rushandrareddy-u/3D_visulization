@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AlgoVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080B12;--panel:rgba(255,255,255,.04);--bd:rgba(255,255,255,.09);--tx:#E6E9F2;--mut:#8B93A7;--v:#8B5CF6;--c:#22D3EE;--ok:#34D399;--wa:#FBBF24;--er:#F87171;--code:#0D111C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080B12}}
+:root[data-theme="light"]{--bg:#F4F5F9;--panel:#fff;--bd:rgba(0,0,0,.12);--tx:#161A26;--mut:#5B6377;--code:#EEF0F6;color-scheme:light}
+:root[data-theme="dark"]{--bg:#080B12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0 0 .5em;line-height:1.2}h1{font-size:1.9rem}h2{font-size:1.2rem}h3{font-size:1rem}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav{border-right:1px solid var(--bd);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font:700 1.3rem 'Space Grotesk';padding:0 10px 14px}.logo b{color:var(--v)}
+nav a{display:block;padding:8px 10px;border-radius:8px;color:var(--mut);text-decoration:none;font-size:.9rem;cursor:pointer}
+nav a:hover{color:var(--tx);background:var(--panel)}nav a.on{color:var(--tx);background:rgba(139,92,246,.18);box-shadow:inset 2px 0 var(--v)}
+nav .grp{margin:14px 10px 4px;color:var(--mut);font-size:.78rem}
+main{padding:22px clamp(14px,3vw,36px);min-width:0;max-width:1200px}
+.crumb{color:var(--mut);font-size:.82rem;margin-bottom:10px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:16px;backdrop-filter:blur(8px)}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stat b{display:block;font:700 1.7rem 'Space Grotesk'}.stat span{color:var(--mut);font-size:.82rem}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--v)}button.pri{background:var(--v);border-color:var(--v);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>input[type=text]{flex:1;min-width:180px}
+.err{color:var(--er);font-size:.85rem;min-height:1.2em}.mut{color:var(--mut)}
+.stage{height:300px;display:flex;align-items:flex-end;gap:3px;padding:12px 4px 4px;border-radius:10px;background:var(--code)}
+.bar{flex:1;min-width:4px;border-radius:4px 4px 0 0;background:#4B5675;position:relative;transition:height .15s,background .15s}
+.bar i{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font:normal 11px 'JetBrains Mono',monospace;color:var(--mut)}
+.bar.h{background:var(--c)}.bar.d{background:var(--ok)}.bar.f{background:var(--wa)}.bar.x{opacity:.25}
+svg.gr{width:100%;height:320px;background:var(--code);border-radius:10px}
+.msg{padding:10px 12px;border-left:3px solid var(--v);background:rgba(139,92,246,.1);border-radius:6px;margin:10px 0;min-height:2.6em}
+.log{max-height:230px;overflow:auto;font-size:.84rem}.log div{padding:3px 8px;border-radius:6px;cursor:pointer;color:var(--mut)}.log div.on{background:rgba(34,211,238,.14);color:var(--tx)}
+pre{margin:0;background:var(--code);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.55 'JetBrains Mono',monospace}
+.k{color:var(--v)}.s{color:var(--ok)}.cm{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.tabs button.on{border-color:var(--c);color:var(--c)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--bd);font-size:.75rem;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.ok{border-color:var(--ok)}.opt.bad{border-color:var(--er)}
+ul{padding-left:1.1em;margin:.3em 0}
+.boxes{display:flex;gap:6px;flex-wrap:wrap;padding:14px 10px 26px}.bx{min-width:46px;height:46px;padding:0 6px;border:1px solid var(--bd);border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;background:var(--code)}.bx.h{border-color:var(--c);background:rgba(34,211,238,.22)}.bx i{position:absolute;bottom:-18px;font:normal 10px 'JetBrains Mono',monospace;color:var(--mut)}.bx em{position:absolute;left:calc(100% + 8px);font-style:normal;font-size:12px;color:var(--c);white-space:nowrap}
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:14px 10px}.nd{min-width:42px;height:42px;padding:0 8px;border:1.5px solid var(--v);border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--code);font-weight:600}.nd.h{border-color:var(--c);background:rgba(34,211,238,.22)}.ar{color:var(--mut);font-size:.85rem}.tg{color:var(--c);font-size:.78rem;border:1px solid var(--bd);border-radius:6px;padding:1px 6px}
+.stk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 70px 14px 14px}.stk .bx{width:140px}.hrow{display:flex;align-items:center;gap:10px;padding:4px 10px;border-radius:8px}.hrow.h{background:rgba(34,211,238,.16)}.hrow b{width:22px;color:var(--mut);font-family:'JetBrains Mono',monospace}
+.dsv{background:var(--code);border-radius:10px;min-height:200px;overflow-x:auto}details{margin:2px 0}summary{cursor:pointer;padding:7px 10px;color:var(--mut);font-size:.8rem;list-style:none}summary::before{content:'▸ '}details[open]>summary::before{content:'▾ '}summary:hover{color:var(--tx)}details a{padding-left:20px}
+@media(max-width:760px){.app{grid-template-columns:1fr}nav{position:static;height:auto;max-height:40vh;border-right:0;border-bottom:1px solid var(--bd)}.stage{height:220px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="app"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s);
+const LS={g(k,d){try{const v=localStorage.getItem('av_'+k);return v?JSON.parse(v):d}catch(e){return d}},s(k,v){try{localStorage.setItem('av_'+k,JSON.stringify(v))}catch(e){}}};
+const day=()=>new Date().toISOString().slice(0,10);
+const P=()=>LS.g('p',{visited:{},runs:0,steps:0,secs:0,days:{},q:{a:0,c:0},recent:[]});
+function save(p){LS.s('p',p)}
+function bump(f){const p=P();f(p);p.days[day()]=(p.days[day()]||0)+1;save(p)}
+setInterval(()=>{if(!document.hidden)bump(p=>{p.secs+=10})},10000);
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function hl(c){return esc(c).replace(/(#.*)$/gm,'<span class=cm>$1</span>').replace(/\b(def|return|for|in|while|if|else|elif|and|or|not|range|len|import|from|break|continue|None|float|True|False)\b/g,'<span class=k>$1</span>')}
+
+/* ---------- algorithm engine: every visual comes from these event lists ---------- */
+function sortEv(id,a0){const a=a0.slice(),ev=[];let done=[];
+ const push=(h,m,t)=>ev.push({a:a.slice(),h,m,t,s:done.slice()});
+ const sw=(i,j)=>{[a[i],a[j]]=[a[j],a[i]]};push([],'Start with ['+a.join(', ')+']','i');const n=a.length;
+ if(id==='bubble'){for(let i=0;i<n-1;i++){for(let j=0;j<n-1-i;j++){push([j,j+1],'Compare '+a[j]+' and '+a[j+1]+'. The larger one should move right.','c');if(a[j]>a[j+1]){sw(j,j+1);push([j,j+1],'Swap: '+a[j+1]+' > '+a[j]+', so they trade places.','w')}}done.push(n-1-i)}}
+ if(id==='selection'){for(let i=0;i<n-1;i++){let m=i;for(let j=i+1;j<n;j++){push([m,j],'Is '+a[j]+' smaller than the current minimum '+a[m]+'?','c');if(a[j]<a[m])m=j}if(m!==i){sw(i,m);push([i,m],'Place minimum '+a[i]+' at position '+i,'w')}done.push(i)}}
+ if(id==='insertion'){done=[];for(let i=1;i<n;i++){let j=i;while(j>0){push([j-1,j],'Compare '+a[j-1]+' with '+a[j]+' to find where '+a[j]+' belongs.','c');if(a[j-1]>a[j]){sw(j-1,j);push([j-1,j],'Shift '+a[j]+' right, insert one step left.','w');j--}else break}}}
+ if(id==='merge'){const ms=(l,r)=>{if(l>=r)return;const m=(l+r)>>1;ms(l,m);ms(m+1,r);const L=a.slice(l,m+1),R=a.slice(m+1,r+1);let i=0,j=0,k=l;
+  const rng=[];for(let x=l;x<=r;x++)rng.push(x);
+  while(i<L.length&&j<R.length){push(rng,'Merging ['+l+'..'+r+']: compare '+L[i]+' (left) with '+R[j]+' (right).','c');a[k]=L[i]<=R[j]?L[i++]:R[j++];push([k],'Write '+a[k]+' to position '+k,'w');k++}
+  while(i<L.length){a[k]=L[i++];push([k],'Copy leftover '+a[k]+' to position '+k,'w');k++}
+  while(j<R.length){a[k]=R[j++];push([k],'Copy leftover '+a[k]+' to position '+k,'w');k++}};ms(0,n-1)}
+ if(id==='quick'){const qs=(lo,hi)=>{if(lo>hi)return;if(lo===hi){done.push(lo);push([lo],a[lo]+' is alone, so it is in its final place.','i');return}
+  const p=a[hi];let i=lo;for(let j=lo;j<hi;j++){push([j,hi],'Compare '+a[j]+' with pivot '+p+'.','c');if(a[j]<p){if(i!==j){sw(i,j);push([i,j],'Move '+a[i]+' into the "smaller than pivot" side.','w')}i++}}
+  if(i!==hi){sw(i,hi);push([i,hi],'Put pivot '+p+' at position '+i,'w')}done.push(i);push([i],'Pivot '+p+' is now in its final place.','i');qs(lo,i-1);qs(i+1,hi)};qs(0,n-1)}
+ if(id==='heap'){const sift=(i,n)=>{for(;;){const l=2*i+1,r=l+1;let m=i;if(l<n){push([m,l],'Compare '+a[l]+' with '+a[m]+'.','c');if(a[l]>a[m])m=l}if(r<n){push([m,r],'Compare '+a[r]+' with '+a[m]+'.','c');if(a[r]>a[m])m=r}if(m===i)return;sw(i,m);push([i,m],'Swap '+a[m]+' down.','w');i=m}};
+  for(let i=(n>>1)-1;i>=0;i--)sift(i,n);for(let e=n-1;e>0;e--){sw(0,e);done.push(e);push([0,e],'Move the maximum '+a[e]+' to its final place.','w');sift(0,e)}}
+ if(id==='counting'){const mn=Math.min(...a),mx=Math.max(...a),c=Array(mx-mn+1).fill(0);a.forEach((v,i)=>{c[v-mn]++;push([i],'Count '+v+': it has appeared '+c[v-mn]+' time(s).','c')});let k=0;for(let v=0;v<c.length;v++)while(c[v]-->0){a[k]=v+mn;push([k],'Write '+(v+mn)+' at position '+k+'.','w');k++}}
+ done=a.map((_,i)=>i);push([],'Sorted: ['+a.join(', ')+']','i');return ev}
+function searchEv(id,a0,t){const a=a0.slice(),ev=[];const push=(o)=>ev.push(Object.assign({a,h:[],s:[]},o));
+ push({m:'Looking for '+t+' in ['+a.join(', ')+']',t:'i'});
+ if(id==='linear'){for(let i=0;i<a.length;i++){push({h:[i],m:'Check index '+i+': is '+a[i]+' equal to '+t+'?',t:'c'});if(a[i]===t){push({s:[i],m:'Found '+t+' at index '+i+'.',t:'i'});return ev}}push({m:t+' is not in the array.',t:'i'});return ev}
+ if(id==='jump'){const n=a.length,st=Math.max(1,Math.floor(Math.sqrt(n)));let prev=0,cur=st;push({m:'Block size = √'+n+' ≈ '+st+'. Jump ahead one block at a time.',t:'i'});
+  for(;;){const e=Math.min(cur,n)-1;push({lo:prev,hi:e,h:[e],m:'Block ['+prev+'..'+e+']: is its last item '+a[e]+' at least '+t+'?',t:'c'});if(a[e]>=t)break;prev=cur;cur+=st;if(prev>=n){push({m:t+' is larger than every item: not found.',t:'i'});return ev}}
+  for(let i=prev;i<Math.min(cur,n);i++){push({lo:prev,hi:Math.min(cur,n)-1,h:[i],m:'Scan inside the block: index '+i+' holds '+a[i]+'.',t:'c'});if(a[i]===t){push({s:[i],m:'Found '+t+' at index '+i+'.',t:'i'});return ev}if(a[i]>t)break}
+  push({m:t+' is not in the array.',t:'i'});return ev}
+ if(id==='interp'){let lo=0,hi=a.length-1;while(lo<=hi&&t>=a[lo]&&t<=a[hi]){const pos=a[hi]===a[lo]?lo:lo+Math.floor((t-a[lo])*(hi-lo)/(a[hi]-a[lo]));push({lo,hi,h:[pos],m:'Estimate = '+lo+' + ('+t+' − '+a[lo]+') × ('+hi+' − '+lo+') / ('+a[hi]+' − '+a[lo]+') = index '+pos+' (value '+a[pos]+').',t:'c'});
+   if(a[pos]===t){push({lo,hi,s:[pos],m:'Found '+t+' at index '+pos+'.',t:'i'});return ev}if(a[pos]<t)lo=pos+1;else hi=pos-1}
+  push({m:t+' is outside the remaining range or absent: not found.',t:'i'});return ev}
+ let lo=0,hi=a.length-1;while(lo<=hi){const mid=(lo+hi)>>1;push({lo,hi,h:[mid],m:'Search range ['+lo+'..'+hi+'], middle is index '+mid+' (value '+a[mid]+').',t:'c'});
+  if(a[mid]===t){push({lo,hi,s:[mid],m:'Found '+t+' at index '+mid+'.',t:'i'});return ev}
+  if(a[mid]<t){push({lo:mid+1,hi,m:a[mid]+' < '+t+': discard the left half.',t:'i'});lo=mid+1}else{push({lo,hi:mid-1,m:a[mid]+' > '+t+': discard the right half.',t:'i'});hi=mid-1}}
+ push({m:t+' is not in the array: the range is empty.',t:'i'});return ev}
+function parseGraph(txt){const E=[],N=[];txt.split(/\n|;/).map(s=>s.trim()).filter(Boolean).forEach(l=>{const m=l.match(/^(\w+)\s*-\s*(\w+)\s*(?::\s*(\d+))?$/);if(!m)throw Error('Bad line "'+l+'". Use A-B:4 (weight optional, whole number).');[m[1],m[2]].forEach(x=>{if(!N.includes(x))N.push(x)});E.push([m[1],m[2],m[3]?+m[3]:1])});
+ if(!E.length)throw Error('Add at least one edge, for example A-B:4.');if(N.length>12)throw Error('Use at most 12 nodes.');return{N,E}}
+function graphEv(id,g,start){const {N,E}=g;if(!N.includes(start))throw Error('Start node "'+start+'" is not in the graph.');
+ const adj={};N.forEach(n=>adj[n]=[]);E.forEach(([u,v,w])=>{adj[u].push([v,w]);adj[v].push([u,w])});
+ const ev=[],vis=[],tree=[];let dist={},mst=null;const push=(o)=>ev.push(Object.assign({vis:vis.slice(),tree:tree.slice(),dist:Object.assign({},dist),cur:null,h:[]},o));
+ if(id==='bfs'){const q=[start],seen=new Set([start]);push({m:'Start at '+start+'. Queue: ['+q+']',t:'i'});while(q.length){const u=q.shift();vis.push(u);push({cur:u,m:'Dequeue '+u+' and visit it.',t:'i'});for(const [v] of adj[u]){push({cur:u,h:[u+'|'+v],m:'Check neighbour '+v+(seen.has(v)?' (already seen).':' (new): enqueue it.'),t:'c'});if(!seen.has(v)){seen.add(v);q.push(v);tree.push(u+'|'+v)}}}}
+ if(id==='dfs'){const seen=new Set();const go=(u,p)=>{seen.add(u);vis.push(u);if(p)tree.push(p+'|'+u);push({cur:u,m:'Enter '+u+(p?' from '+p:'')+'.',t:'i'});for(const [v] of adj[u]){push({cur:u,h:[u+'|'+v],m:'Look at '+v+(seen.has(v)?': already visited.':': go deeper.'),t:'c'});if(!seen.has(v))go(v,u)}push({cur:u,m:'All neighbours of '+u+' done: backtrack.',t:'i'})};go(start,null)}
+ if(id==='dijkstra'){E.forEach(e=>{if(e[2]<0)throw Error('Dijkstra needs non-negative weights.')});N.forEach(n=>dist[n]=Infinity);dist[start]=0;const done=new Set(),par={};push({m:'Distance to '+start+' is 0, all others are infinity.',t:'i'});
+  while(done.size<N.length){let u=null;N.forEach(n=>{if(!done.has(n)&&dist[n]<Infinity&&(u===null||dist[n]<dist[u]))u=n});if(u===null)break;done.add(u);vis.push(u);push({cur:u,m:'Pick the closest unfinished node: '+u+' (distance '+dist[u]+').',t:'i'});
+   for(const [v,w] of adj[u]){push({cur:u,h:[u+'|'+v],m:'Edge '+u+'-'+v+' (weight '+w+'): '+dist[u]+' + '+w+' = '+(dist[u]+w)+' vs current '+(dist[v]===Infinity?'∞':dist[v])+'.',t:'c'});
+    if(!done.has(v)&&dist[u]+w<dist[v]){dist[v]=dist[u]+w;const i=tree.findIndex(x=>x.split('|')[1]===v);if(i>=0)tree.splice(i,1);tree.push(u+'|'+v);push({cur:u,h:[u+'|'+v],m:'Shorter path found: distance to '+v+' becomes '+dist[v]+'.',t:'w'})}}}}
+ if(id==='prim'){let tot=0;vis.push(start);push({cur:start,m:'Start the tree at '+start+'.',t:'i'});
+  for(;;){let best=null;for(const [u,v,w] of E){const a=vis.includes(u),b=vis.includes(v);if(a!==b){push({cur:a?u:v,h:[u+'|'+v],m:'Edge '+u+'-'+v+' (weight '+w+') leaves the tree: candidate.',t:'c'});if(!best||w<best[2])best=[u,v,w]}}
+   if(!best)break;const [u,v,w]=best,nw=vis.includes(u)?v:u;tot+=w;vis.push(nw);tree.push(u+'|'+v);push({cur:nw,h:[u+'|'+v],m:'Cheapest candidate is '+u+'-'+v+' ('+w+'): add '+nw+'. Total weight '+tot+'.',t:'w'})}mst=tot}
+ if(id==='kruskal'){const par={};N.forEach(n=>par[n]=n);const f=x=>par[x]===x?x:(par[x]=f(par[x]));let tot=0;const es=E.slice().sort((x,y)=>x[2]-y[2]);
+  push({m:'Sort all edges by weight: '+es.map(e=>e[0]+'-'+e[1]+':'+e[2]).join(', '),t:'i'});
+  for(const [u,v,w] of es){push({h:[u+'|'+v],m:'Consider '+u+'-'+v+' (weight '+w+').',t:'c'});if(f(u)!==f(v)){par[f(u)]=f(v);tot+=w;tree.push(u+'|'+v);[u,v].forEach(x=>{if(!vis.includes(x))vis.push(x)});push({h:[u+'|'+v],m:'Different groups: keep it. Total weight '+tot+'.',t:'w'})}else push({h:[u+'|'+v],m:'Same group: adding it would make a cycle, so skip it.',t:'i'})}mst=tot}
+ push({m:mst!==null?'Finished. Minimum spanning tree weight = '+mst+' (green edges).':'Finished. Visited '+vis.length+' of '+N.length+' nodes.',t:'i'});return ev}
+
+function queenEv(n){const ev=[],cols=Array(n).fill(-1);const push=(m,t,cell,bad)=>ev.push({q:cols.slice(),cell,m,t,bad,n,tbl:[],rl:[],cl:[],path:[]});
+ const ok=(r,c)=>{for(let i=0;i<r;i++){if(cols[i]===c)return 'same column as row '+i;if(Math.abs(cols[i]-c)===r-i)return 'same diagonal as row '+i}return null};
+ push('Place one queen in each row so that no two queens attack each other.','i',null);
+ const go=r=>{if(r===n)return true;for(let c=0;c<n;c++){const why=ok(r,c);if(why){push('Row '+r+', column '+c+': '+why+'. Skip.','c',[r,c],true);continue}cols[r]=c;push('Row '+r+', column '+c+' is safe: place a queen.','w',[r,c]);if(go(r+1))return true;cols[r]=-1;push('Dead end below row '+r+': backtrack and remove the queen at column '+c+'.','w',[r,c],true)}return false};
+ const f=go(0);push(f?'Solution found: columns '+cols.join(', ')+' (one per row).':'No solution exists for n = '+n+'.','i',null);return ev}
+function queenBoard(e){let h='<div class=dsv style="padding:12px;display:flex;justify-content:center;overflow:auto"><div style="display:grid;grid-template-columns:repeat('+e.n+',40px)">';for(let r=0;r<e.n;r++)for(let c=0;c<e.n;c++){const cur=e.cell&&e.cell[0]===r&&e.cell[1]===c;h+=`<div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#FBBF24;background:${cur?(e.bad?'rgba(248,113,113,.55)':'rgba(34,211,238,.45)'):(r+c)%2?'#2A3350':'#1B2236'}">${e.q[r]===c?'♛':''}</div>`}return h+'</div></div>'}
+function dpEv(id,v){const ev=[];if(id==='queens'){const n=Number(v[0]);if(!Number.isInteger(n)||n<1||n>8)throw Error('Board size must be a whole number from 1 to 8.');return queenEv(n)}const nums=(s,nm)=>{const r=s.split(',').map(x=>x.trim()).filter(Boolean).map(Number);if(!r.length||r.some(x=>!Number.isInteger(x)||x<0))throw Error(nm+' must be whole numbers (0 or more) separated by commas.');return r};
+ const snap=(t,cell,m,ty,rl,cl,path)=>ev.push({tbl:t.map(r=>r.slice()),cell,m,t:ty,rl,cl,path:path||[]});
+ if(id==='lcs'){const x=v[0],y=v[1];if(!x||!y||x.length>12||y.length>12)throw Error('Enter two texts of 1 to 12 characters.');const n=x.length,m=y.length,t=Array.from({length:n+1},()=>Array(m+1).fill(0)),rl=['',...x],cl=['',...y];
+  snap(t,null,'Row 0 and column 0 are 0: an empty text has nothing in common.','i',rl,cl);
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){const eq=x[i-1]===y[j-1];snap(t,[i,j],'Compare '+x[i-1]+' (text 1) with '+y[j-1]+' (text 2): '+(eq?'they match.':'they differ.'),'c',rl,cl);t[i][j]=eq?t[i-1][j-1]+1:Math.max(t[i-1][j],t[i][j-1]);snap(t,[i,j],eq?'Match: 1 + diagonal value = '+t[i][j]:'Differ: take the larger of top ('+t[i-1][j]+') and left ('+t[i][j-1]+') = '+t[i][j],'w',rl,cl)}
+  let i=n,j=m,out='';const path=[];while(i>0&&j>0){if(x[i-1]===y[j-1]){out=x[i-1]+out;path.push([i,j]);i--;j--}else if(t[i-1][j]>=t[i][j-1])i--;else j--}
+  snap(t,null,'Trace back from the bottom-right corner: the longest common subsequence is "'+out+'" (length '+t[n][m]+').','i',rl,cl,path)}
+ if(id==='fib'){const n=Number(v[0]);if(!Number.isInteger(n)||n<1||n>30)throw Error('n must be a whole number from 1 to 30.');const t=[Array(n+1).fill(0)],rl=['F(i)'],cl=Array.from({length:n+1},(_,i)=>i);t[0][1]=1;snap(t,[0,0],'Base cases: F(0) = 0 and F(1) = 1.','i',rl,cl);
+  for(let i=2;i<=n;i++){snap(t,[0,i],'F('+i+') = F('+(i-1)+') + F('+(i-2)+') = '+t[0][i-1]+' + '+t[0][i-2],'c',rl,cl);t[0][i]=t[0][i-1]+t[0][i-2];snap(t,[0,i],'F('+i+') = '+t[0][i],'w',rl,cl)}
+  snap(t,null,'F('+n+') = '+t[0][n]+'. Each value was computed once, so the time is O(n) instead of the O(2ⁿ) of plain recursion.','i',rl,cl,[[0,n]])}
+ if(id==='edit'){const x=v[0],y=v[1];if(!x||!y||x.length>10||y.length>10)throw Error('Enter two texts of 1 to 10 characters.');const n=x.length,m=y.length,t=Array.from({length:n+1},(_,i)=>Array.from({length:m+1},(_,j)=>i?(j?0:i):j)),rl=['',...x],cl=['',...y];
+  snap(t,null,'First row and column: turning a text into an empty one (or back) costs its length.','i',rl,cl);
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){const eq=x[i-1]===y[j-1],d=t[i-1][j-1],u=t[i-1][j],l=t[i][j-1];snap(t,[i,j],'Compare '+x[i-1]+' and '+y[j-1]+(eq?': equal, copy the diagonal ('+d+').':': differ. Replace = '+(d+1)+', delete = '+(u+1)+', insert = '+(l+1)+'.'),'c',rl,cl);t[i][j]=eq?d:1+Math.min(d,u,l);snap(t,[i,j],'Cell = '+t[i][j],'w',rl,cl)}
+  snap(t,null,'Edit distance from "'+x+'" to "'+y+'" is '+t[n][m]+'.','i',rl,cl,[[n,m]])}
+ if(id==='knap'){const w=nums(v[0],'Weights'),val=nums(v[1],'Values'),W=Number(v[2]);if(w.length!==val.length||w.length>8||!Number.isInteger(W)||W<1||W>20||w.some(x=>x<1))throw Error('Give up to 8 items: weights of 1 or more, the same number of values, and a capacity from 1 to 20.');
+  const n=w.length,t=Array.from({length:n+1},()=>Array(W+1).fill(0)),rl=['no items',...w.map((x,i)=>'item '+(i+1)+' (w'+x+', v'+val[i]+')')],cl=Array.from({length:W+1},(_,j)=>j);
+  snap(t,null,'Row 0 means no items, so every value is 0. Columns are capacities.','i',rl,cl);
+  for(let i=1;i<=n;i++)for(let j=0;j<=W;j++){const sk=t[i-1][j],fit=w[i-1]<=j,tk=fit?t[i-1][j-w[i-1]]+val[i-1]:-1;snap(t,[i,j],'Item '+i+', capacity '+j+': skip = '+sk+(fit?', take = '+val[i-1]+' + '+t[i-1][j-w[i-1]]+' = '+tk:', it does not fit'),'c',rl,cl);t[i][j]=Math.max(sk,tk);snap(t,[i,j],'Best = '+t[i][j],'w',rl,cl)}
+  let j=W;const pick=[],path=[];for(let i=n;i>0;i--){if(t[i][j]!==t[i-1][j]){pick.push(i);path.push([i,j]);j-=w[i-1]}}
+  snap(t,null,'Maximum value '+t[n][W]+(pick.length?' by taking item(s) '+pick.reverse().join(', '):' (nothing fits)')+'.','i',rl,cl,path)}
+ if(id==='coin'){const c=nums(v[0],'Coins'),tg=Number(v[1]);if(c.some(x=>x<1)||c.length>6||!Number.isInteger(tg)||tg<1||tg>40)throw Error('Give up to 6 coins (each 1 or more) and a target from 1 to 40.');
+  const t=[[0,...Array(tg).fill(Infinity)]],ch=Array(tg+1).fill(0),rl=['min coins'],cl=Array.from({length:tg+1},(_,j)=>j);snap(t,[0,0],'Zero coins make amount 0.','i',rl,cl);
+  for(let j=1;j<=tg;j++){const cand=c.filter(x=>x<=j).map(x=>({x,k:t[0][j-x]+1}));snap(t,[0,j],'Amount '+j+': '+(cand.map(o=>'coin '+o.x+' gives '+(o.k===Infinity?'∞':o.k)).join(', ')||'no coin fits'),'c',rl,cl);
+   let b=Infinity;cand.forEach(o=>{if(o.k<b){b=o.k;ch[j]=o.x}});t[0][j]=b;snap(t,[0,j],'Minimum for '+j+' = '+(b===Infinity?'∞ (impossible)':b),'w',rl,cl)}
+  const used=[];let j=tg;if(t[0][tg]<Infinity)while(j>0){used.push(ch[j]);j-=ch[j]}
+  snap(t,null,t[0][tg]===Infinity?'Amount '+tg+' cannot be made with these coins.':'Minimum coins for '+tg+': '+t[0][tg]+' ('+used.join(' + ')+').','i',rl,cl,[[0,tg]])}
+ return ev}
+function dpTable(e){if(e.q)return queenBoard(e);return '<div class=dsv style="overflow:auto;padding:10px"><table style="width:auto"><tr><th></th>'+e.cl.map(c=>'<th>'+esc(String(c))+'</th>').join('')+'</tr>'+e.tbl.map((r,i)=>'<tr><th style="white-space:nowrap">'+esc(String(e.rl[i]))+'</th>'+r.map((v,j)=>{const on=e.cell&&e.cell[0]===i&&e.cell[1]===j,pa=e.path.some(q=>q[0]===i&&q[1]===j);return `<td style="text-align:center;min-width:34px;${on?'background:rgba(34,211,238,.3);outline:2px solid #22D3EE;':pa?'background:rgba(52,211,153,.3);':''}">${v===Infinity?'∞':v}</td>`}).join('')+'</tr>').join('')+'</table></div>'}
+/* ---------- topic library ---------- */
+const CODE={
+bubble:`def bubble_sort(a):
+    n = len(a)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if a[j] > a[j + 1]:        # compare neighbours
+                a[j], a[j + 1] = a[j + 1], a[j]   # swap
+    return a
+
+print(bubble_sort([5, 2, 9, 1]))  # [1, 2, 5, 9]`,
+selection:`def selection_sort(a):
+    for i in range(len(a) - 1):
+        m = i
+        for j in range(i + 1, len(a)):
+            if a[j] < a[m]:
+                m = j                  # remember smallest
+        a[i], a[m] = a[m], a[i]
+    return a
+
+print(selection_sort([5, 2, 9, 1]))  # [1, 2, 5, 9]`,
+insertion:`def insertion_sort(a):
+    for i in range(1, len(a)):
+        j = i
+        while j > 0 and a[j - 1] > a[j]:
+            a[j - 1], a[j] = a[j], a[j - 1]
+            j -= 1
+    return a
+
+print(insertion_sort([5, 2, 9, 1]))  # [1, 2, 5, 9]`,
+merge:`def merge_sort(a):
+    if len(a) <= 1:
+        return a
+    mid = len(a) // 2
+    left, right = merge_sort(a[:mid]), merge_sort(a[mid:])
+    out, i, j = [], 0, 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            out.append(left[i]); i += 1
+        else:
+            out.append(right[j]); j += 1
+    return out + left[i:] + right[j:]
+
+print(merge_sort([5, 2, 9, 1]))  # [1, 2, 5, 9]`,
+quick:`def quick_sort(a, lo=0, hi=None):
+    if hi is None:
+        hi = len(a) - 1
+    if lo < hi:
+        p, i = a[hi], lo               # pivot = last element
+        for j in range(lo, hi):
+            if a[j] < p:
+                a[i], a[j] = a[j], a[i]
+                i += 1
+        a[i], a[hi] = a[hi], a[i]
+        quick_sort(a, lo, i - 1)
+        quick_sort(a, i + 1, hi)
+    return a
+
+print(quick_sort([5, 2, 9, 1]))  # [1, 2, 5, 9]`,
+linear:`def linear_search(a, target):
+    for i in range(len(a)):
+        if a[i] == target:
+            return i
+    return -1
+
+print(linear_search([4, 8, 15], 8))  # 1`,
+binary:`def binary_search(a, target):      # a must be sorted
+    lo, hi = 0, len(a) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == target:
+            return mid
+        if a[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+print(binary_search([4, 8, 15, 23], 15))  # 2`,
+bfs:`from collections import deque
+
+def bfs(graph, start):
+    seen, order, q = {start}, [], deque([start])
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in graph[u]:
+            if v not in seen:
+                seen.add(v)
+                q.append(v)
+    return order
+
+print(bfs({'A': ['B', 'C'], 'B': ['A'], 'C': ['A']}, 'A'))  # ['A', 'B', 'C']`,
+dfs:`def dfs(graph, u, seen=None, order=None):
+    seen = seen if seen is not None else set()
+    order = order if order is not None else []
+    seen.add(u)
+    order.append(u)
+    for v in graph[u]:
+        if v not in seen:
+            dfs(graph, v, seen, order)
+    return order
+
+print(dfs({'A': ['B', 'C'], 'B': ['A'], 'C': ['A']}, 'A'))  # ['A', 'B', 'C']`,
+dijkstra:`import heapq
+
+def dijkstra(graph, start):          # graph[u] = [(v, weight), ...]
+    dist = {u: float('inf') for u in graph}
+    dist[start] = 0
+    pq = [(0, start)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist[u]:
+            continue
+        for v, w in graph[u]:
+            if d + w < dist[v]:
+                dist[v] = d + w
+                heapq.heappush(pq, (dist[v], v))
+    return dist
+
+print(dijkstra({'A': [('B', 4)], 'B': [('A', 4)]}, 'A'))  # {'A': 0, 'B': 4}`};
+const A={
+bubble:{n:'Bubble Sort',cat:'Sorting',k:'sort',stable:'Yes',inpl:'Yes',b:'O(n)*',a:'O(n²)',w:'O(n²)',sp:'O(1)',
+ def:'Bubble sort repeatedly compares neighbouring items and swaps them when they are in the wrong order. After each pass the largest remaining item has “bubbled” to the end.',
+ why:'It is the simplest sorting idea to explain and implement, which makes it a good first algorithm. In practice faster algorithms replace it.',
+ pro:['Very easy to understand','Sorts in place with O(1) extra memory','Stable: equal items keep their order'],con:['O(n²) comparisons are slow for large inputs','Many swaps compared with selection sort'],
+ use:'Teaching, or tiny nearly-sorted lists. For real work use merge sort, quick sort or the built-in sort.',why2:'Two nested loops of about n steps each give roughly n²/2 comparisons. *Best case O(n) needs an early-exit flag, which the simple code above does not include.'},
+selection:{n:'Selection Sort',cat:'Sorting',k:'sort',stable:'No',inpl:'Yes',b:'O(n²)',a:'O(n²)',w:'O(n²)',sp:'O(1)',
+ def:'Selection sort finds the smallest unsorted item and places it at the front, then repeats for the rest.',why:'It makes at most n−1 swaps, which matters when writing to memory is expensive.',
+ pro:['At most n−1 swaps','Simple and in place'],con:['Always O(n²) comparisons, even if already sorted','Not stable'],use:'When swaps are costly and the list is small.',why2:'The inner loop scans all remaining items each time: (n−1)+(n−2)+…+1 = n(n−1)/2 comparisons.'},
+insertion:{n:'Insertion Sort',cat:'Sorting',k:'sort',stable:'Yes',inpl:'Yes',b:'O(n)',a:'O(n²)',w:'O(n²)',sp:'O(1)',
+ def:'Insertion sort grows a sorted section on the left. Each new item slides left until it sits in the right place, like sorting playing cards in your hand.',why:'It is fast on nearly-sorted data and has very low overhead, so real libraries use it for small chunks.',
+ pro:['O(n) on already-sorted input','Stable and in place','Works as data arrives (online)'],con:['O(n²) on random or reversed input'],use:'Small or nearly sorted arrays.',why2:'Sorted input needs one comparison per item (n). Reversed input moves every item all the way left: 1+2+…+(n−1) = n(n−1)/2.'},
+merge:{n:'Merge Sort',cat:'Sorting',k:'sort',stable:'Yes',inpl:'No',b:'O(n log n)',a:'O(n log n)',w:'O(n log n)',sp:'O(n)',
+ def:'Merge sort splits the array in half, sorts each half recursively, then merges the two sorted halves into one.',why:'It guarantees O(n log n) time no matter the input, and it is stable.',
+ pro:['Guaranteed O(n log n)','Stable','Great for linked lists and external sorting'],con:['Needs O(n) extra memory','Slower than quick sort on small arrays in practice'],use:'When you need guaranteed speed or stability.',why2:'Halving gives log₂n levels. Each level merges n items in total, so n × log n work.'},
+quick:{n:'Quick Sort',cat:'Sorting',k:'sort',stable:'No',inpl:'Yes',b:'O(n log n)',a:'O(n log n)',w:'O(n²)',sp:'O(log n)',
+ def:'Quick sort picks a pivot, moves smaller items to its left and larger items to its right, then sorts each side recursively. This version uses the last item as pivot.',why:'It is usually the fastest general-purpose comparison sort because it works in place and has good cache behaviour.',
+ pro:['Fast on average','In place (stack space only)'],con:['O(n²) worst case, for example last-element pivot on sorted input','Not stable'],use:'General sorting where average speed matters. Try a sorted input to see the worst case.',why2:'Balanced splits give log n levels of n work. A sorted array with a last-element pivot splits n−1 / 0 every time: n levels, so n².'},
+linear:{n:'Linear Search',cat:'Searching',k:'search',stable:'—',inpl:'Yes',b:'O(1)',a:'O(n)',w:'O(n)',sp:'O(1)',
+ def:'Linear search checks every element from the start until it finds the target or reaches the end.',why:'It works on any list, sorted or not.',pro:['No sorting needed','Trivial to write'],con:['O(n) in the worst case'],use:'Small or unsorted data, or a single lookup.',why2:'Best case: target is first (1 check). Worst case: last or absent (n checks).'},
+binary:{n:'Binary Search',cat:'Searching',k:'search',stable:'—',inpl:'Yes',b:'O(1)',a:'O(log n)',w:'O(log n)',sp:'O(1)',
+ def:'Binary search looks at the middle of a sorted array and discards the half that cannot contain the target, repeating until it finds it.',why:'Halving the range each step turns 1,000,000 checks into about 20.',pro:['O(log n) time','Constant extra space'],con:['Needs sorted data','Needs random access'],use:'Repeated lookups in sorted arrays. Your input is sorted automatically here.',why2:'Each step halves n, so after k steps n/2ᵏ ≤ 1, giving k = log₂n.'},
+bfs:{n:'Breadth-First Search',cat:'Graph',k:'graph',stable:'—',inpl:'—',b:'O(V+E)',a:'O(V+E)',w:'O(V+E)',sp:'O(V)',
+ def:'BFS visits a graph level by level: the start node, then all its neighbours, then their neighbours, using a queue.',why:'It finds the fewest-edges path in an unweighted graph.',pro:['Shortest path by edge count','Simple with a queue'],con:['Queue can hold a whole level in memory'],use:'Shortest hops, social-network distance, level-order traversal.',why2:'Every node is enqueued once and every edge is examined a constant number of times: V + E.'},
+dfs:{n:'Depth-First Search',cat:'Graph',k:'graph',stable:'—',inpl:'—',b:'O(V+E)',a:'O(V+E)',w:'O(V+E)',sp:'O(V)',
+ def:'DFS goes as deep as possible along one branch, then backtracks and tries the next. It uses recursion (a stack).',why:'It is the base of cycle detection, topological sort and connected components.',pro:['Low memory on wide graphs','Natural recursion'],con:['Does not give shortest paths'],use:'Cycle detection, topological ordering, maze exploration.',why2:'Each node is entered once and each edge examined once: V + E. The recursion stack can reach depth V.'},
+dijkstra:{n:'Dijkstra’s Algorithm',cat:'Graph',k:'graph',stable:'—',inpl:'—',b:'O((V+E) log V)',a:'O((V+E) log V)',w:'O((V+E) log V)',sp:'O(V)',
+ def:'Dijkstra finds the shortest distance from one start node to every other node in a graph with non-negative weights, always finishing the closest unfinished node next.',why:'Maps, routing and networks need cheapest paths, not just fewest edges.',pro:['Optimal for non-negative weights','Fast with a priority queue'],con:['Fails with negative weights (use Bellman-Ford)'],use:'Road routing, network latency. The visualiser uses the simple O(V²) selection; the Python code uses a heap.',why2:'With a binary heap each edge causes at most one push costing log V.'}};
+CODE.heap=`def heap_sort(a):
+    n = len(a)
+    def sift(i, size):
+        while True:
+            l, r, m = 2 * i + 1, 2 * i + 2, i
+            if l < size and a[l] > a[m]: m = l
+            if r < size and a[r] > a[m]: m = r
+            if m == i: return
+            a[i], a[m] = a[m], a[i]
+            i = m
+    for i in range(n // 2 - 1, -1, -1):   # build a max-heap
+        sift(i, n)
+    for end in range(n - 1, 0, -1):
+        a[0], a[end] = a[end], a[0]       # max goes to the end
+        sift(0, end)
+    return a
+
+print(heap_sort([5, 2, 9, 1]))  # [1, 2, 5, 9]`;
+CODE.counting=`def counting_sort(a):
+    lo, hi = min(a), max(a)
+    count = [0] * (hi - lo + 1)
+    for x in a:
+        count[x - lo] += 1                # tally each value
+    out = []
+    for v, c in enumerate(count):
+        out.extend([v + lo] * c)          # write values back in order
+    return out
+
+print(counting_sort([4, 2, 2, 8, 3]))  # [2, 2, 3, 4, 8]`;
+A.heap={n:'Heap Sort',cat:'Sorting',k:'sort',stable:'No',inpl:'Yes',b:'O(n log n)',a:'O(n log n)',w:'O(n log n)',sp:'O(1)',
+ def:'Heap sort first arranges the array into a max-heap, then repeatedly swaps the largest item (the root) to the end and repairs the heap for the remaining items.',why:'It gives a guaranteed O(n log n) time like merge sort, but sorts in place with O(1) extra memory.',
+ pro:['Guaranteed O(n log n)','In place, no extra array'],con:['Not stable','Poor cache behaviour, so often slower than quick sort'],use:'When you need worst-case guarantees and cannot afford extra memory.',why2:'Building the heap costs O(n). Then n extractions each sift down a tree of height log n: n × log n.'};
+A.counting={n:'Counting Sort',cat:'Sorting',k:'sort',stable:'Yes',inpl:'No',b:'O(n+k)',a:'O(n+k)',w:'O(n+k)',sp:'O(k)',
+ def:'Counting sort does not compare items. It counts how many times each value appears, then writes the values back in order. k is the size of the value range.',why:'When the range of values is small, it beats every comparison sort, which cannot go below n log n.',
+ pro:['Linear time when k is small','No comparisons'],con:['Needs extra memory for k counters','Only for integers in a limited range'],use:'Many items with a small range, such as ages or exam marks. Here the grey “comparisons” counter shows counting steps.',why2:'One pass over n items to count, one pass over k counters to write back: n + k.'};
+CODE.prim=`import heapq
+
+def prim(graph, start):                # graph[u] = [(v, weight), ...]
+    seen, total, pq = {start}, 0, list(
+        (w, start, v) for v, w in graph[start])
+    heapq.heapify(pq)
+    while pq:
+        w, u, v = heapq.heappop(pq)    # cheapest edge leaving the tree
+        if v in seen:
+            continue
+        seen.add(v)
+        total += w
+        for x, wx in graph[v]:
+            if x not in seen:
+                heapq.heappush(pq, (wx, v, x))
+    return total`;
+CODE.kruskal=`def kruskal(n, edges):                  # edges = [(w, u, v)], nodes 0..n-1
+    parent = list(range(n))
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    total = 0
+    for w, u, v in sorted(edges):       # cheapest first
+        ru, rv = find(u), find(v)
+        if ru != rv:                    # different groups: no cycle
+            parent[ru] = rv
+            total += w
+    return total`;
+CODE.lcs=`def lcs(x, y):
+    n, m = len(x), len(y)
+    t = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if x[i - 1] == y[j - 1]:
+                t[i][j] = t[i - 1][j - 1] + 1
+            else:
+                t[i][j] = max(t[i - 1][j], t[i][j - 1])
+    return t[n][m]
+
+print(lcs("AGGTAB", "GXTXAYB"))  # 4 ("GTAB")`;
+CODE.knap=`def knapsack(w, v, cap):
+    n = len(w)
+    t = [[0] * (cap + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        for j in range(cap + 1):
+            t[i][j] = t[i - 1][j]                    # skip item i
+            if w[i - 1] <= j:                        # or take it
+                t[i][j] = max(t[i][j], t[i - 1][j - w[i - 1]] + v[i - 1])
+    return t[n][cap]
+
+print(knapsack([1, 3, 4, 5], [1, 4, 5, 7], 7))  # 9`;
+CODE.coin=`def min_coins(coins, target):
+    INF = float('inf')
+    t = [0] + [INF] * target
+    for amount in range(1, target + 1):
+        for c in coins:
+            if c <= amount and t[amount - c] + 1 < t[amount]:
+                t[amount] = t[amount - c] + 1
+    return t[target] if t[target] != INF else -1
+
+print(min_coins([1, 2, 5], 11))  # 3 (5 + 5 + 1)`;
+A.prim={n:'Prim’s Algorithm',cat:'Graph',k:'graph',stable:'—',inpl:'—',b:'O(E log V)',a:'O(E log V)',w:'O(E log V)',sp:'O(V)',
+ def:'Prim grows a minimum spanning tree from a start node. At each step it adds the cheapest edge that connects the tree to a node outside it.',why:'A minimum spanning tree connects every node with the smallest total edge weight, which is useful for laying cables, pipes or roads.',
+ pro:['Good for dense graphs','Always connected while it grows'],con:['Needs a connected graph for a full tree','Needs a priority queue to be fast'],use:'Network design. Prim grows one tree; Kruskal merges many. Edge weights are required.',why2:'Each edge enters the priority queue at most once and each push or pop costs log V. The visualizer scans all edges for clarity, which is slower.'};
+A.kruskal={n:'Kruskal’s Algorithm',cat:'Graph',k:'graph',stable:'—',inpl:'—',b:'O(E log E)',a:'O(E log E)',w:'O(E log E)',sp:'O(V)',
+ def:'Kruskal sorts all edges by weight, then keeps each edge unless it would form a cycle. Groups of connected nodes are tracked with union-find.',why:'It builds a minimum spanning tree (or forest) without choosing a start node, and it is simple for sparse graphs.',
+ pro:['Simple and elegant','Fast on sparse graphs','Works on disconnected graphs (gives a forest)'],con:['Needs sorting of all edges','Needs union-find'],use:'Sparse graphs. The start node box is not used by this algorithm.',why2:'Sorting the edges costs E log E. Union-find operations are almost constant time.'};
+A.lcs={n:'Longest Common Subsequence',cat:'Dynamic programming',k:'dp',f:[['Text 1','AGGTAB'],['Text 2','GXTXAYB']],hint:'Two texts of 1 to 12 characters. Watch each table cell use its top, left and diagonal neighbours.',stable:'—',inpl:'—',b:'O(n·m)',a:'O(n·m)',w:'O(n·m)',sp:'O(n·m)',
+ def:'LCS finds the longest sequence of characters that appears in both texts in the same order, though not necessarily next to each other.',why:'It powers file comparison (diff), DNA matching and version control. Brute force checks 2ⁿ subsequences; DP needs only n×m cells.',
+ pro:['Polynomial time','Table shows the reasoning'],con:['O(n·m) memory unless optimised'],use:'Comparing sequences. Each cell depends only on three earlier cells.',why2:'The table has (n+1)×(m+1) cells and each is filled in O(1).'};
+A.knap={n:'0/1 Knapsack',cat:'Dynamic programming',k:'dp',f:[['Weights','1, 3, 4, 5'],['Values','1, 4, 5, 7'],['Capacity','7']],hint:'Item weights, item values (same count) and a capacity from 1 to 20. Each item is taken whole or not at all.',stable:'—',inpl:'—',b:'O(n·W)',a:'O(n·W)',w:'O(n·W)',sp:'O(n·W)',
+ def:'Given items with a weight and a value, choose items to maximise total value without exceeding the capacity. Each item is used at most once.',why:'Greedy by value-per-weight can fail for whole items, and brute force tries 2ⁿ subsets. DP finds the exact answer in n×W steps.',
+ pro:['Exact optimal answer','Easy to trace back chosen items'],con:['Pseudo-polynomial: grows with the capacity number W'],use:'Budgeting and packing problems with whole items.',why2:'n rows by W+1 columns, each cell is O(1).'};
+A.coin={n:'Coin Change (minimum coins)',cat:'Dynamic programming',k:'dp',f:[['Coins','1, 2, 5'],['Target','11']],hint:'Up to 6 coin values and a target from 1 to 40.',stable:'—',inpl:'—',b:'O(n·T)',a:'O(n·T)',w:'O(n·T)',sp:'O(T)',
+ def:'Find the fewest coins that add up to a target amount, using each coin value as many times as you like.',why:'Greedy picking the largest coin fails for some coin sets, such as 1, 3, 4 for target 6. DP is always correct.',
+ pro:['Always optimal','Handles any coin set'],con:['Needs memory proportional to the target'],use:'Making change, minimum-step problems.',why2:'For each amount up to T we try each of n coins.'};
+CODE.jump=`import math
+
+def jump_search(a, target):             # a must be sorted
+    n = len(a)
+    step = int(math.sqrt(n))
+    prev = 0
+    while prev < n and a[min(prev + step, n) - 1] < target:
+        prev += step                    # jump a whole block
+    for i in range(prev, min(prev + step, n)):
+        if a[i] == target:              # scan inside the block
+            return i
+    return -1
+
+print(jump_search([1, 4, 7, 9, 12, 15, 18], 15))  # 5`;
+CODE.interp=`def interpolation_search(a, target):   # a sorted, evenly spread
+    lo, hi = 0, len(a) - 1
+    while lo <= hi and a[lo] <= target <= a[hi]:
+        if a[hi] == a[lo]:
+            pos = lo
+        else:
+            pos = lo + (target - a[lo]) * (hi - lo) // (a[hi] - a[lo])
+        if a[pos] == target:
+            return pos
+        if a[pos] < target:
+            lo = pos + 1
+        else:
+            hi = pos - 1
+    return -1
+
+print(interpolation_search([10, 20, 30, 40, 50], 40))  # 3`;
+CODE.fib=`def fib(n):
+    t = [0, 1] + [0] * (n - 1)
+    for i in range(2, n + 1):
+        t[i] = t[i - 1] + t[i - 2]      # reuse stored answers
+    return t[n]
+
+print(fib(10))  # 55`;
+CODE.edit=`def edit_distance(x, y):
+    n, m = len(x), len(y)
+    t = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1): t[i][0] = i
+    for j in range(m + 1): t[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if x[i - 1] == y[j - 1]:
+                t[i][j] = t[i - 1][j - 1]
+            else:
+                t[i][j] = 1 + min(t[i - 1][j - 1],   # replace
+                                  t[i - 1][j],       # delete
+                                  t[i][j - 1])       # insert
+    return t[n][m]
+
+print(edit_distance("kitten", "sitting"))  # 3`;
+CODE.queens=`def solve(n):
+    cols = []
+    def safe(r, c):
+        return all(c != c2 and abs(c - c2) != r - r2
+                   for r2, c2 in enumerate(cols))
+    def place(r):
+        if r == n:
+            return True
+        for c in range(n):
+            if safe(r, c):
+                cols.append(c)          # choose
+                if place(r + 1):
+                    return True
+                cols.pop()              # un-choose (backtrack)
+        return False
+    return cols if place(0) else None
+
+print(solve(6))  # [1, 3, 5, 0, 2, 4]`;
+A.jump={n:'Jump Search',cat:'Searching',k:'search',stable:'—',inpl:'Yes',b:'O(1)',a:'O(√n)',w:'O(√n)',sp:'O(1)',
+ def:'Jump search works on a sorted array. It leaps ahead in blocks of about √n until it passes the target, then scans that one block.',why:'It sits between linear search (O(n)) and binary search (O(log n)) and only moves forward, which helps when going backward is costly.',
+ pro:['Faster than linear search','Only moves forward'],con:['Slower than binary search','Needs sorted data'],use:'Sorted data where jumping backwards is expensive. Your input is sorted automatically.',why2:'With block size m, about n/m jumps plus up to m scans. The sum is smallest at m = √n.'};
+A.interp={n:'Interpolation Search',cat:'Searching',k:'search',stable:'—',inpl:'Yes',b:'O(1)',a:'O(log log n)',w:'O(n)',sp:'O(1)',
+ def:'Interpolation search guesses where the target should be by using its value, like opening a dictionary near the end when looking for “Z”.',why:'On evenly spread sorted data it needs far fewer steps than binary search.',
+ pro:['O(log log n) on uniform data'],con:['O(n) on skewed data','Needs sorted numbers'],use:'Large sorted arrays of evenly distributed numbers, such as IDs. Your input is sorted automatically.',why2:'Uniform data makes each guess shrink the range dramatically. Clustered values make the guess poor, giving the O(n) worst case.'};
+A.fib={n:'Fibonacci (DP)',cat:'Dynamic programming',k:'dp',f:[['n','10']],hint:'A whole number from 1 to 30.',stable:'—',inpl:'—',b:'O(n)',a:'O(n)',w:'O(n)',sp:'O(n)',
+ def:'Each Fibonacci number is the sum of the two before it. DP stores each result so it is computed only once.',why:'Plain recursion recomputes the same values again and again and takes O(2ⁿ). Storing answers (memoization) cuts it to O(n).',
+ pro:['Turns exponential time into linear','The simplest example of DP'],con:['Uses O(n) memory unless you keep only the last two values'],use:'Learning DP. The same idea powers every other DP problem.',why2:'n values, each one addition.'};
+A.edit={n:'Edit Distance',cat:'Dynamic programming',k:'dp',f:[['Text 1','kitten'],['Text 2','sitting']],hint:'Two texts of 1 to 10 characters. Allowed edits: insert, delete, replace.',stable:'—',inpl:'—',b:'O(n·m)',a:'O(n·m)',w:'O(n·m)',sp:'O(n·m)',
+ def:'Edit distance is the smallest number of single-character inserts, deletes and replacements needed to turn one text into another.',why:'It drives spell checkers, DNA alignment and search suggestions.',
+ pro:['Exact answer','Easy to extend with different costs'],con:['O(n·m) time and memory'],use:'Fuzzy matching, spell correction.',why2:'(n+1)×(m+1) cells, each O(1).'};
+A.queens={n:'N-Queens',cat:'Backtracking',k:'dp',f:[['Board size n','6']],hint:'A whole number from 1 to 8. Cyan = safe, red = conflict or backtrack.',stable:'—',inpl:'—',b:'O(n)',a:'O(n!)',w:'O(n!)',sp:'O(n)',
+ def:'Place n queens on an n×n board so no two attack each other. Backtracking tries a square, goes deeper, and undoes the choice if it leads to a dead end.',why:'It is the classic example of backtracking: explore, check, and retreat instead of testing every arrangement.',
+ pro:['Prunes impossible branches early','Same pattern solves Sudoku and mazes'],con:['Still exponential in the worst case'],use:'Constraint puzzles. It stops at the first solution found.',why2:'Row r has up to n choices, so the search tree can have up to n! paths, but pruning removes most of them.'};
+const GROUPS=['Sorting','Searching','Graph','Dynamic programming','Backtracking'];
+
+/* DS-START */
+const BX=(a,h=[],off=0)=>'<div class=boxes>'+a.map((v,i)=>`<div class="bx${h.includes(i+off)?' h':''}"><b>${v==null?'':esc(String(v))}</b><i>${i+off}</i></div>`).join('')+'</div>';
+const kids2=n=>[n.l,n.r],num=(x,nm)=>{if(!/^-?\d+$/.test(String(x).trim()))throw Error((nm||'Value')+' must be a whole number.');return +x},ix=(a,b)=>b!==''?b:a;
+function TR(root,kids,o={}){if(!root)return '<div class=mut style="padding:24px">Empty. Insert a value to begin.</div>';
+ let cnt=0,dep=0;const nodes=[];
+ const L=(n,d)=>{dep=Math.max(dep,d);n._y=d;nodes.push(n);if(o.mean){const ks=kids(n);ks.forEach(k=>L(k,d+1));n._x=ks.length?(ks[0]._x+ks[ks.length-1]._x)/2:cnt++}else{const [l,r]=kids(n);if(l)L(l,d+1);n._x=cnt++;if(r)L(r,d+1)}};
+ L(root,0);const X=n=>28+n._x*46,Y=n=>28+n._y*60;let e='',v='';
+ nodes.forEach(n=>kids(n).forEach(k=>{if(k)e+=`<line x1=${X(n)} y1=${Y(n)} x2=${X(k)} y2=${Y(k)} stroke="#4B5675" stroke-width=1.5 />`+(k.k?`<text x=${(X(n)+X(k))/2+4} y=${(Y(n)+Y(k))/2} fill="#FBBF24" font-size=11>${esc(k.k)}</text>`:'')}));
+ nodes.forEach(n=>{const h=o.is&&o.is(n),f=o.col?o.col(n):'#1B2236';v+=`<circle cx=${X(n)} cy=${Y(n)} r=17 fill="${f}" stroke="${h?'#22D3EE':'#8B5CF6'}" stroke-width=${h?4:1.5} /><text x=${X(n)} y=${Y(n)+4} text-anchor=middle fill="#E6E9F2" font-size=12 font-weight=700>${esc(String(o.lab?o.lab(n):n.v))}</text>`+(o.sub?`<text x=${X(n)} y=${Y(n)+30} text-anchor=middle fill="#8B93A7" font-size=9>${esc(o.sub(n))}</text>`:'')});
+ return `<div style="overflow-x:auto"><svg class=gr style="height:auto;min-height:140px;min-width:${cnt*46+40}px" viewBox="0 0 ${cnt*46+40} ${dep*60+66}">${e}${v}</svg></div>`}
+const Hh=n=>n?n.h:0,upd=n=>{n.h=1+Math.max(Hh(n.l),Hh(n.r))},bfo=n=>Hh(n.l)-Hh(n.r);
+const rotR=y=>{const x=y.l;y.l=x.r;x.r=y;upd(y);upd(x);return x},rotL=x=>{const y=x.r;x.r=y.l;y.l=x;upd(x);upd(y);return y};
+const rotLc=h=>{const x=h.r;h.r=x.l;x.l=h;x.c=h.c;h.c='r';return x},rotRc=h=>{const x=h.l;h.l=x.r;x.r=h;x.c=h.c;h.c='r';return x};
+function mkTree(a){const ns=a.map((v,i)=>({v,i}));ns.forEach((n,i)=>{n.l=ns[2*i+1];n.r=ns[2*i+2]});return ns[0]}
+function trav(root,op,F,id){const out=[];const vis=n=>{out.push(n.v);F('Visit '+n.v+'. Output so far: '+out.join(', '),'c',[id(n)])};const w=n=>{if(!n)return;if(op==='pre')vis(n);w(n.l);if(op==='in')vis(n);w(n.r);if(op==='post')vis(n)};w(root);F('Traversal finished: '+(out.join(', ')||'tree is empty'),'i',[])}
+function avlFix(s,F,n,p,sd){upd(n);const f=bfo(n),put=x=>{if(p)p[sd]=x;else s.root=x;return x};
+ if(f>1){if(bfo(n.l)<0){F('Left-Right case: rotate left at '+n.l.v+' first','w',[n.l]);n.l=rotL(n.l)}F('Unbalanced at '+n.v+' (balance factor '+f+'): rotate right','w',[n]);const r=put(rotR(n));F('Rotated: '+r.v+' is the new subtree root','w',[r]);return r}
+ if(f<-1){if(bfo(n.r)>0){F('Right-Left case: rotate right at '+n.r.v+' first','w',[n.r]);n.r=rotR(n.r)}F('Unbalanced at '+n.v+' (balance factor '+f+'): rotate left','w',[n]);const r=put(rotL(n));F('Rotated: '+r.v+' is the new subtree root','w',[r]);return r}
+ return n}
+function rbFix(s,F,n,p,sd){const R=x=>x&&x.c==='r',put=x=>{if(p)p[sd]=x;else s.root=x;return x};
+ if(R(n.r)&&!R(n.l)){F('Red right child: rotate left at '+n.v,'w',[n]);n=put(rotLc(n));F('Rotated left','w',[n])}
+ if(R(n.l)&&R(n.l.l)){F('Two reds in a row: rotate right at '+n.v,'w',[n]);n=put(rotRc(n));F('Rotated right','w',[n])}
+ if(R(n.l)&&R(n.r)){F('Both children red: flip colors at '+n.v,'w',[n]);n.c='r';n.l.c=n.r.c='b'}return n}
+const M={};
+M.arr={init:o=>({a:o.dyn?[5,12,9]:[5,12,9,20],cap:o.dyn?4:8}),rd:(s,h)=>BX(Array.from({length:s.cap},(_,i)=>s.a[i]),h),
+ ops:[['Insert (value, index)','ins'],['Delete at index','del'],['Search value','find'],['Update (value, index)','upd']],
+ run(s,op,a,b,F,o){const n=s.a.length;
+  if(op==='ins'){const v=num(a),i=b===''?n:num(b,'Index');if(i<0||i>n)throw Error('Index must be from 0 to '+n+'.');
+   if(n===s.cap){if(!o.dyn)throw Error('The array is full (capacity '+s.cap+'). A static array cannot grow. Try Dynamic Array.');F('Full: allocate a new array of size '+s.cap*2+' and copy '+n+' items','w',[]);s.cap*=2;F('Capacity is now '+s.cap,'w',[])}
+   s.a.push(null);for(let j=n;j>i;j--){s.a[j]=s.a[j-1];F('Shift '+s.a[j]+' right to index '+j,'w',[j])}s.a[i]=v;F('Insert '+v+' at index '+i,'w',[i])}
+  else if(op==='del'){const i=num(ix(a,b),'Index');if(i<0||i>=n)throw Error('Index must be from 0 to '+(n-1)+'.');for(let j=i;j<n-1;j++){s.a[j]=s.a[j+1];F('Shift '+s.a[j]+' left to index '+j,'w',[j])}s.a.pop();F('Deleted the item at index '+i,'w',[])}
+  else if(op==='find'){const v=num(a);for(let i=0;i<n;i++){F('Check index '+i+': is '+s.a[i]+' equal to '+v+'?','c',[i]);if(s.a[i]===v){F('Found '+v+' at index '+i,'i',[i]);return}}F(v+' is not in the array','i',[])}
+  else{const v=num(a),i=num(b,'Index');if(i<0||i>=n)throw Error('Index must be from 0 to '+(n-1)+'.');s.a[i]=v;F('Index '+i+' now holds '+v+' (direct access, O(1))','w',[i])}}};
+M.list={init:()=>({a:[3,7,12]}),
+ rd:(s,h,o)=>{const ar=o.kind==='double'?'⇄':'→',n=s.a.length;return '<div class=chain><span class=tg>head</span>'+(o.kind==='double'?'<span class=ar>null ⇄</span>':'')+s.a.map((v,i)=>`<div class="nd${h.includes(i)?' h':''}">${v}</div>${i<n-1?'<span class=ar>'+ar+'</span>':''}`).join('')+(n?(o.kind==='circ'?'<span class=ar>↩ back to head</span>':'<span class=ar>→ null</span>'):'<span class=mut>empty (head = null)</span>')+'</div>'},
+ ops:[['Insert at head','h'],['Insert at tail','t'],['Delete value','del'],['Search value','find']],
+ run(s,op,a,b,F,o){const v=num(a),A=s.a,n=A.length;
+  if(op==='h'){F('Create node '+v+' and point it to the old head','w',[]);A.unshift(v);F(v+' is the new head','w',[0])}
+  else if(op==='t'){if(o.kind==='single'){for(let i=0;i<n;i++)F('Walk to the last node: at index '+i,'c',[i])}else F('A tail pointer gives the last node directly: no walk needed','i',[]);A.push(v);F(v+' linked after the old tail','w',[A.length-1])}
+  else{let f=-1;for(let i=0;i<n;i++){F('Visit index '+i+': is '+A[i]+' equal to '+v+'?','c',[i]);if(A[i]===v){f=i;break}}
+   if(f<0)F(v+' is not in the list','i',[]);else if(op==='find')F('Found '+v+' at index '+f,'i',[f]);else{F('Re-link the previous node to skip '+v,'w',[f]);A.splice(f,1);F('Deleted '+v,'w',[])}}}};
+M.lin={init:o=>o.kind==='cq'?{b:Array(6).fill(null),f:0,n:0}:{a:[4,8,15]},
+ rd:(s,h,o)=>{const k=o.kind;if(k==='cq')return BX(s.b,h)+`<p class=mut style="padding:6px 8px">front = ${s.f}, rear = ${(s.f+s.n)%6} (next free slot), size = ${s.n} of 6. Indexes wrap around.</p>`;
+  if(!s.a.length)return '<p class=mut style="padding:20px">Empty. Add a value.</p>';
+  if(k==='stack')return '<div class=stk>'+s.a.map((v,i)=>({v,i})).reverse().map((x,j)=>`<div class="bx w${h.includes(x.i)?' h':''}"><b>${x.v}</b>${j===0?'<em>← top</em>':''}</div>`).join('')+'</div>';
+  return '<div class=chain><span class=tg>front</span>'+s.a.map((v,i)=>`<div class="nd${h.includes(i)?' h':''}">${v}</div>`).join('')+'<span class=tg>rear</span></div>'},
+ ops:o=>({stack:[['Push','push'],['Pop','pop'],['Peek','peek']],queue:[['Enqueue','enq'],['Dequeue','deq'],['Front','peek']],cq:[['Enqueue','enq'],['Dequeue','deq']],deque:[['Add front','af'],['Add rear','ar'],['Remove front','rf'],['Remove rear','rr']]})[o.kind],
+ run(s,op,a,b,F,o){
+  if(o.kind==='cq'){const C=6;if(op==='enq'){const v=num(a);if(s.n===C)throw Error('The queue is full (size '+C+'). Dequeue first.');const r=(s.f+s.n)%C;F('rear = (front + size) mod '+C+' = '+r,'c',[r]);s.b[r]=v;s.n++;F('Stored '+v+' at index '+r,'w',[r])}else{if(!s.n)throw Error('The queue is empty.');F('Remove from the front, index '+s.f,'c',[s.f]);const v=s.b[s.f];s.b[s.f]=null;s.f=(s.f+1)%C;s.n--;F('Dequeued '+v+'. Front moves to '+s.f+(s.f===0?' (wrapped around)':''),'w',[s.f])}return}
+  const A=s.a;
+  if(op==='push'||op==='enq'||op==='ar'){const v=num(a);A.push(v);F('Added '+v+' at the '+(o.kind==='stack'?'top':'rear'),'w',[A.length-1])}
+  else if(op==='af'){const v=num(a);A.unshift(v);F('Added '+v+' at the front','w',[0])}
+  else{if(!A.length)throw Error('Nothing to remove: it is empty.');const last=op==='pop'||op==='rr',i=last?A.length-1:0;
+   if(op==='peek'){F((o.kind==='stack'?'Top':'Front')+' item is '+A[i],'i',[i]);return}
+   F('Removing '+A[i],'c',[i]);const v=last?A.pop():A.shift();F('Removed '+v,'w',[])}}};
+M.tree={init:o=>{const s={root:null};({bst:[50,30,70,20,40],avl:[10,20,30,40],rb:[10,20,30,15]})[o.kind].forEach(v=>M.tree.run(s,'ins',String(v),'',()=>{},o));return s},
+ rd:(s,h,o)=>TR(s.root,kids2,{is:n=>h.includes(n),col:o.kind==='rb'?n=>n.c==='r'?'#B91C1C':'#0B0F19':null,sub:o.kind==='avl'?n=>'h'+n.h+' bf'+bfo(n):null}),
+ ops:o=>[['Insert','ins'],...(o.kind==='rb'?[]:[['Delete','del']]),['Search','find'],['Inorder','in'],['Preorder','pre'],['Postorder','post']],
+ run(s,op,a,b,F,o){const k=o.kind;
+  if(op==='ins'){const v=num(a);let nw=null,dup=false;
+   const go=(n,p,sd)=>{if(!n){nw={v,h:1,c:'r'};return nw}F('Compare '+v+' with '+n.v+(v===n.v?': duplicate':v<n.v?': go left':': go right'),'c',[n]);if(v===n.v){dup=true;return n}if(v<n.v)n.l=go(n.l,n,'l');else n.r=go(n.r,n,'r');return dup?n:k==='avl'?avlFix(s,F,n,p,sd):k==='rb'?rbFix(s,F,n,p,sd):n};
+   s.root=go(s.root,null,'');if(k==='rb'&&s.root)s.root.c='b';F(dup?v+' already exists: duplicates are ignored':'Inserted '+v,dup?'i':'w',nw&&!dup?[nw]:[])}
+  else if(op==='del'){if(k==='rb')throw Error('Delete is not available for the Red-Black tree here.');let v=num(a),v0=v,hit=0;
+   const go=(n,p,sd)=>{if(!n){F(v+' is not in the tree','i',[]);return null}F('Compare '+v+' with '+n.v,'c',[n]);
+    if(v<n.v)n.l=go(n.l,n,'l');else if(v>n.v)n.r=go(n.r,n,'r');
+    else{hit=1;if(!n.l||!n.r){F('Remove '+n.v+(n.l||n.r?': its only child takes its place':': it is a leaf'),'w',[n]);return n.l||n.r}let m=n.r;while(m.l)m=m.l;F('Two children: copy in-order successor '+m.v+' here, then delete it below','w',[n,m]);n.v=m.v;v=m.v;n.r=go(n.r,n,'r')}
+    return k==='avl'?avlFix(s,F,n,p,sd):n};
+   s.root=go(s.root,null,'');if(hit)F('Deleted '+v0,'w',[])}
+  else if(op==='find'){const v=num(a);let n=s.root;while(n){F('Compare '+v+' with '+n.v,'c',[n]);if(v===n.v){F('Found '+v,'i',[n]);return}n=v<n.v?n.l:n.r}F(v+' is not in the tree','i',[])}
+  else trav(s.root,op,F,n=>n)}};
+M.bt={init:()=>({a:[1,2,3,4,5,6]}),rd:(s,h)=>TR(mkTree(s.a),kids2,{is:n=>h.includes(n.i)}),
+ ops:[['Insert','ins'],['Delete','del'],['Search','find'],['Inorder','in'],['Preorder','pre'],['Postorder','post']],
+ run(s,op,a,b,F){const A=s.a;
+  if(op==='ins'){const v=num(a),i=A.length;A.push(v);F('First free spot in level order is index '+i+(i?' (parent index '+((i-1)>>1)+')':' (the root)'),'w',[i])}
+  else if(op==='find'){const v=num(a);for(let i=0;i<A.length;i++){F('Level-order check index '+i+': is '+A[i]+' equal to '+v+'?','c',[i]);if(A[i]===v){F('Found '+v,'i',[i]);return}}F(v+' is not in the tree','i',[])}
+  else if(op==='del'){const v=num(a),i=A.indexOf(v);if(i<0)throw Error(v+' is not in the tree.');F('Found '+v+' at index '+i+'. Replace it with the last node to keep the tree complete','c',[i,A.length-1]);A[i]=A[A.length-1];A.pop();F('Deleted '+v,'w',[])}
+  else trav(mkTree(A),op,F,n=>n.i)}};
+M.heap={init:o=>{const s={a:[]};[3,9,5,1,7].forEach(v=>M.heap.run(s,'ins',String(v),'',()=>{},o));return s},
+ rd:(s,h)=>TR(mkTree(s.a),kids2,{is:n=>h.includes(n.i)})+BX(s.a,h),ops:[['Insert','ins'],['Extract root','ext'],['Peek','peek']],
+ run(s,op,a,b,F,o){const A=s.a,ok=(x,y)=>o.kind==='max'?x>y:x<y,nm=o.kind==='max'?'larger':'smaller';
+  if(op==='ins'){const v=num(a);A.push(v);let i=A.length-1;F('Add '+v+' at the end (index '+i+')','w',[i]);while(i>0){const p=(i-1)>>1;F('Compare '+A[i]+' with parent '+A[p],'c',[i,p]);if(ok(A[i],A[p])){[A[i],A[p]]=[A[p],A[i]];F('Swap up: '+A[p]+' is '+nm,'w',[p,i]);i=p}else break}F('Heap property holds','i',[i])}
+  else if(op==='peek'){if(!A.length)throw Error('The heap is empty.');F('Root is '+A[0],'i',[0])}
+  else{if(!A.length)throw Error('The heap is empty.');const top=A[0];F('Take the root '+top,'c',[0]);A[0]=A[A.length-1];A.pop();const n=A.length;F('Move the last item to the root','w',n?[0]:[]);let i=0;
+   while(n){const l=2*i+1,r=l+1;let b=i;if(l<n&&ok(A[l],A[b]))b=l;if(r<n&&ok(A[r],A[b]))b=r;F('Compare '+A[i]+' with its children','c',[i,l,r].filter(x=>x<n));if(b===i)break;[A[i],A[b]]=[A[b],A[i]];F('Swap down with the '+nm+' child','w',[i,b]);i=b}F('Extracted '+top,'i',[])}}};
+M.trie={init:o=>{const s={root:{c:{},e:false}};['cat','car','dog'].forEach(w=>M.trie.run(s,'ins',w,'',()=>{}));return s},
+ rd:(s,h)=>TR(s.root,n=>Object.keys(n.c).sort().map(k=>n.c[k]),{mean:true,is:n=>h.includes(n),lab:n=>n.k||'•',col:n=>n.e?'#047857':'#1B2236'}),
+ ops:[['Insert word','ins'],['Search word','find'],['Starts with','pre']],
+ run(s,op,a,b,F){const w=a.trim();if(!/^[a-z]+$/.test(w))throw Error('Use lowercase letters only (a to z).');let n=s.root;
+  for(const ch of w){if(!n.c[ch]){if(op!=='ins'){F('No edge '+ch+': '+(op==='find'?'word':'prefix')+' not found','i',[n]);return}n.c[ch]={c:{},e:false,k:ch};F('Create node '+ch,'w',[n.c[ch]])}else F('Edge '+ch+' exists: follow it','c',[n.c[ch]]);n=n.c[ch]}
+  if(op==='ins'){n.e=true;F('Mark the end of the word (green)','w',[n])}else if(op==='find')F(n.e?'"'+w+'" is a stored word':'"'+w+'" is only a prefix; no word ends here','i',[n]);else F('Prefix "'+w+'" exists','i',[n])}};
+const sbuild=(a,lo,hi)=>{if(lo===hi)return{v:a[lo],lo,hi};const m=(lo+hi)>>1,l=sbuild(a,lo,m),r=sbuild(a,m+1,hi);return{v:l.v+r.v,lo,hi,l,r}};
+M.seg={init:()=>{const a=[2,5,1,4,9,3];return{a,root:sbuild(a,0,5)}},rd:(s,h)=>TR(s.root,kids2,{is:n=>h.includes(n),sub:n=>'['+n.lo+','+n.hi+']'})+BX(s.a),
+ ops:[['Range sum (l, r)','q'],['Point update (index, value)','u']],
+ run(s,op,a,b,F){const n=s.a.length;
+  if(op==='q'){const l=num(a,'l'),r=num(b,'r');if(l<0||r>=n||l>r)throw Error('Need 0 ≤ l ≤ r ≤ '+(n-1)+'.');
+   const q=x=>{if(r<x.lo||l>x.hi){F('['+x.lo+','+x.hi+'] is outside the query: skip','c',[x]);return 0}if(l<=x.lo&&x.hi<=r){F('['+x.lo+','+x.hi+'] is fully inside: use its sum '+x.v,'w',[x]);return x.v}F('['+x.lo+','+x.hi+'] partly overlaps: ask both children','c',[x]);return q(x.l)+q(x.r)};
+   const t=q(s.root);F('Sum of indexes '+l+'..'+r+' = '+t,'i',[])}
+  else{const i=num(a,'Index'),v=num(b,'Value');if(i<0||i>=n)throw Error('Index must be from 0 to '+(n-1)+'.');let x=s.root;while(x){F('Walk down to index '+i+': at ['+x.lo+','+x.hi+']','c',[x]);if(x.lo===x.hi)break;x=i<=((x.lo+x.hi)>>1)?x.l:x.r}s.a[i]=v;s.root=sbuild(s.a,0,n-1);F('Leaf updated; sums on the path back to the root are recomputed','w',[])}}};
+const fmk=a=>{const t=Array(a.length+1).fill(0);a.forEach((v,i)=>{for(let j=i+1;j<t.length;j+=j&-j)t[j]+=v});return t};
+M.fen={init:()=>{const a=[3,2,-1,6,5,4,-3,3];return{a,t:fmk(a)}},
+ rd:(s,h)=>'<p class=mut style="padding:6px 8px 0">Original array (positions 1 to '+s.a.length+')</p>'+BX(s.a,[],1)+'<p class=mut style="padding:0 8px">Fenwick array: tree[i] is the sum of the last lowbit(i) items ending at i</p>'+BX(s.t.slice(1),h,1),
+ ops:[['Prefix sum (1..i)','pre'],['Add delta (index, delta)','add'],['Range sum (l, r)','rng']],
+ run(s,op,a,b,F){const n=s.a.length,chk=(i,nm)=>{if(i<1||i>n)throw Error(nm+' must be from 1 to '+n+'.')};
+  const pre=i=>{let t=0,j=i;while(j>0){F('tree['+j+'] = '+s.t[j]+' covers '+(j-(j&-j)+1)+'..'+j+'. Add it, then j = '+(j-(j&-j)),'c',[j]);t+=s.t[j];j-=j&-j}return t};
+  if(op==='pre'){const i=num(a,'Index');chk(i,'Index');const t=pre(i);F('Sum of 1..'+i+' = '+t,'i',[])}
+  else if(op==='rng'){const l=num(a,'l'),r=num(b,'r');chk(l,'l');chk(r,'r');if(l>r)throw Error('l must not exceed r.');const x=pre(r),y=pre(l-1);F('Range sum = prefix('+r+') − prefix('+(l-1)+') = '+(x-y),'i',[])}
+  else{const i=num(a,'Index'),d=num(b,'Delta');chk(i,'Index');s.a[i-1]+=d;let j=i;while(j<=n){s.t[j]+=d;F('tree['+j+'] += '+d+'. Next j = '+(j+(j&-j)),'w',[j]);j+=j&-j}F('Update finished','i',[])}}};
+const nb=(s,u,o)=>{const r=[];s.E.forEach(([a,b,w])=>{if(a===u)r.push([b,w]);else if(!o.dir&&b===u)r.push([a,w])});return r};
+M.gds={init:()=>({N:['A','B','C','D'],E:[['A','B',4],['A','C',2],['B','D',3],['C','D',1]]}),
+ rd:(s,h,o)=>{const N=s.N,P={};N.forEach((n,i)=>{const t=2*Math.PI*i/N.length-Math.PI/2;P[n]=[200+120*Math.cos(t),110+80*Math.sin(t)]});
+  let g='<svg class=gr style="height:240px" viewBox="0 0 400 220"><defs><marker id=ah viewBox="0 0 10 10" refX=9 refY=5 markerWidth=7 markerHeight=7 orient=auto><path d="M0 0L10 5L0 10z" fill="#8B93A7"/></marker></defs>';
+  s.E.forEach(([u,v,w])=>{const [x1,y1]=P[u],[x2,y2]=P[v],d=Math.hypot(x2-x1,y2-y1)||1,ex=x2-(x2-x1)/d*20,ey=y2-(y2-y1)/d*20;g+=`<line x1=${x1} y1=${y1} x2=${o.dir?ex:x2} y2=${o.dir?ey:y2} stroke="#8B93A7" stroke-width=1.8 ${o.dir?'marker-end="url(#ah)"':''}/>`+(o.wt?`<text x=${(x1+x2)/2} y=${(y1+y2)/2-5} fill="#FBBF24" font-size=11 text-anchor=middle>${w}</text>`:'')});
+  N.forEach(n=>{const [x,y]=P[n],on=h.includes(n);g+=`<circle cx=${x} cy=${y} r=17 fill="${on?'#0E7490':'#1B2236'}" stroke="${on?'#22D3EE':'#8B5CF6'}" stroke-width=2.5 /><text x=${x} y=${y+4} text-anchor=middle fill="#E6E9F2" font-weight=700>${esc(n)}</text>`});g+='</svg>';
+  const cell=(u,v)=>{const e=s.E.find(e=>(e[0]===u&&e[1]===v)||(!o.dir&&e[0]===v&&e[1]===u));return e?(o.wt?e[2]:1):0};
+  const mat='<table><tr><th></th>'+N.map(n=>'<th>'+esc(n)+'</th>').join('')+'</tr>'+N.map(u=>'<tr><th>'+esc(u)+'</th>'+N.map(v=>'<td>'+cell(u,v)+'</td>').join('')+'</tr>').join('')+'</table>';
+  const lst=N.map(u=>'<div><b>'+esc(u)+'</b> → '+(nb(s,u,o).map(([v,w])=>esc(v)+(o.wt?'('+w+')':'')).join(', ')||'–')+'</div>').join('');
+  return g+`<div class="grid g2" style="padding:8px"><div style="overflow-x:auto"><h3>Adjacency matrix</h3>${mat}</div><div><h3>Adjacency list</h3>${lst}</div></div>`},
+ ops:[['Add edge (A-B or A-B:3)','add'],['Remove edge (A-B)','rm'],['Neighbours (node)','nb']],
+ run(s,op,a,b,F,o){if(op==='nb'){if(!s.N.includes(a))throw Error('Node '+a+' does not exist.');const r=nb(s,a,o);F('Neighbours of '+a+': '+(r.map(x=>x[0]).join(', ')||'none'),'i',[a,...r.map(x=>x[0])]);return}
+  const m=a.match(/^(\w+)\s*-\s*(\w+)\s*(?::\s*(\d+))?$/);if(!m)throw Error('Write an edge as A-B or A-B:4.');const [,u,v,w]=m,same=e=>(e[0]===u&&e[1]===v)||(!o.dir&&e[0]===v&&e[1]===u);
+  if(op==='add'){if(s.E.some(same))throw Error('That edge already exists.');const nw=[u,v].filter((x,i,r)=>!s.N.includes(x)&&r.indexOf(x)===i);if(s.N.length+nw.length>10)throw Error('Use at most 10 nodes.');nw.forEach(x=>{s.N.push(x);F('New node '+x,'w',[x])});s.E.push([u,v,o.wt&&w?+w:1]);F('Edge '+u+(o.dir?' → ':' — ')+v+' added: matrix cell'+(o.dir?'':'s (both directions)')+' and list'+(o.dir?'':'s')+' updated','w',[u,v])}
+  else{const i=s.E.findIndex(same);if(i<0)throw Error('No such edge.');s.E.splice(i,1);F('Edge removed','w',[u,v])}}};
+const hkey=k=>/^-?\d+$/.test(k)?Math.abs(+k):[...k].reduce((x,c)=>x+c.charCodeAt(0),0);
+M.hash={init:o=>{const s={t:Array.from({length:7},()=>o.mode==='chain'?[]:null)};['15','22','8','36'].forEach(k=>M.hash.run(s,'ins',k,'1',()=>{},o));return s},
+ rd:(s,h,o)=>{const lab=e=>esc(o.map?e.k+':'+e.v:e.k);let n=0;const rows=s.t.map((c,i)=>{let cell;if(o.mode==='chain'){n+=c.length;cell='<div class=chain>'+(c.map(e=>`<div class=nd>${lab(e)}</div>`).join('<span class=ar>→</span>')||'<span class=mut>empty</span>')+'</div>'}else{if(c&&c!=='x')n++;cell=c===null?'<span class=mut>empty</span>':c==='x'?'<span class=mut>deleted marker</span>':`<div class=nd>${lab(c)}</div>`}return `<div class="hrow${h.includes(i)?' h':''}"><b>${i}</b>${cell}</div>`}).join('');return rows+`<p class=mut style="padding:6px 8px">Items ${n} in ${s.t.length} slots, load factor ${(n/s.t.length).toFixed(2)}. Keys that are numbers use key mod ${s.t.length}; text keys use the sum of letter codes.</p>`},
+ ops:[['Insert (key, value)','ins'],['Search key','find'],['Delete key','del']],
+ run(s,op,a,b,F,o){const k=a.trim();if(!k)throw Error('Enter a key.');const m=s.t.length,h=hkey(k)%m,pr=o.mode==='quad'?t=>(h+t*t)%m:t=>(h+t)%m,v=o.map?(b||'1'):'';
+  F('hash('+k+') = '+hkey(k)+' mod '+m+' = '+h,'i',[h]);
+  if(o.mode==='chain'){const c=s.t[h],hit=c.findIndex(e=>e.k===k);c.forEach(e=>F('Slot '+h+': compare with '+e.k,'c',[h]));
+   if(op==='ins'){if(hit>=0){if(o.map){c[hit].v=v;F('Key exists: value updated','w',[h])}else F(k+' is already stored','i',[h]);return}F(c.length?'Collision: '+c.length+' item(s) already here, so the chain grows':'Slot is empty: store the key','w',[h]);c.push({k,v});F('Stored '+k,'w',[h])}
+   else if(op==='find')F(hit>=0?'Found '+k+(o.map?' → '+c[hit].v:''):k+' is not in the table','i',[h]);
+   else if(hit<0)F(k+' is not in the table','i',[h]);else{c.splice(hit,1);F('Removed '+k,'w',[h])}return}
+  let free=-1,pos=-1;for(let t=0;t<m;t++){const i=pr(t),c=s.t[i];F('Probe slot '+i+(c===null?': empty':c==='x'?': deleted marker, keep going':': holds '+c.k+(c.k===k?'':' (collision)')),'c',[i]);if(c===null){if(free<0)free=i;break}if(c==='x'){if(free<0)free=i;continue}if(c.k===k){pos=i;break}}
+  if(op==='ins'){if(pos>=0){if(o.map){s.t[pos].v=v;F('Key exists: value updated','w',[pos])}else F(k+' is already stored','i',[pos]);return}if(free<0)throw Error('No free slot on this probe sequence (table full, or quadratic probing cannot reach one).');s.t[free]={k,v};F('Stored '+k+' in slot '+free,'w',[free])}
+  else if(op==='find')F(pos>=0?'Found '+k+' in slot '+pos+(o.map?' → '+s.t[pos].v:''):k+' is not in the table','i',pos>=0?[pos]:[]);
+  else if(pos<0)F(k+' is not in the table','i',[]);else{s.t[pos]='x';F('Removed '+k+'. The slot gets a deleted marker so later probes continue past it','w',[pos])}}};
+const PY={
+arr:`class DynamicArray:
+    def __init__(self):
+        self.cap, self.n = 2, 0
+        self.data = [None] * self.cap
+    def append(self, x):
+        if self.n == self.cap:             # full: double the capacity
+            self.cap *= 2
+            new = [None] * self.cap
+            for i in range(self.n):
+                new[i] = self.data[i]
+            self.data = new
+        self.data[self.n] = x
+        self.n += 1
+    def insert(self, i, x):                # O(n): shift items right
+        self.append(None)
+        for j in range(self.n - 1, i, -1):
+            self.data[j] = self.data[j - 1]
+        self.data[i] = x`,
+list:`class Node:
+    def __init__(self, val):
+        self.val, self.next = val, None    # doubly: also self.prev
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+    def push_front(self, val):             # O(1)
+        node = Node(val)
+        node.next = self.head
+        self.head = node
+    def find(self, val):                   # O(n)
+        cur = self.head
+        while cur:
+            if cur.val == val:
+                return True
+            cur = cur.next
+        return False
+    def delete(self, val):
+        if self.head and self.head.val == val:
+            self.head = self.head.next
+            return
+        cur = self.head
+        while cur and cur.next:
+            if cur.next.val == val:
+                cur.next = cur.next.next   # skip the node
+                return
+            cur = cur.next`,
+stack:`stack = []
+stack.append(4)      # push
+stack.append(8)
+top = stack[-1]      # peek -> 8
+stack.pop()          # pop  -> 8 (LIFO)`,
+queue:`from collections import deque
+
+q = deque()
+q.append(4)          # enqueue at rear
+q.append(8)
+front = q[0]         # peek -> 4
+q.popleft()          # dequeue -> 4 (FIFO), O(1)`,
+cq:`class CircularQueue:
+    def __init__(self, cap):
+        self.buf, self.cap = [None] * cap, cap
+        self.front = self.size = 0
+    def enqueue(self, x):
+        if self.size == self.cap:
+            raise OverflowError("queue is full")
+        self.buf[(self.front + self.size) % self.cap] = x
+        self.size += 1
+    def dequeue(self):
+        if self.size == 0:
+            raise IndexError("queue is empty")
+        x = self.buf[self.front]
+        self.front = (self.front + 1) % self.cap   # wrap around
+        self.size -= 1
+        return x`,
+deque:`from collections import deque
+
+d = deque([4, 8, 15])
+d.appendleft(1)      # add front
+d.append(23)         # add rear
+d.popleft()          # remove front
+d.pop()              # remove rear`,
+bt:`from collections import deque
+
+class Node:
+    def __init__(self, val):
+        self.val, self.left, self.right = val, None, None
+
+def insert_level_order(root, val):         # first free spot
+    node = Node(val)
+    if root is None:
+        return node
+    q = deque([root])
+    while q:
+        cur = q.popleft()
+        if cur.left is None:
+            cur.left = node
+            break
+        if cur.right is None:
+            cur.right = node
+            break
+        q.append(cur.left)
+        q.append(cur.right)
+    return root
+
+def inorder(r):
+    return inorder(r.left) + [r.val] + inorder(r.right) if r else []`,
+bst:`class Node:
+    def __init__(self, key):
+        self.key, self.left, self.right = key, None, None
+
+def insert(root, key):
+    if root is None:
+        return Node(key)
+    if key < root.key:
+        root.left = insert(root.left, key)
+    elif key > root.key:
+        root.right = insert(root.right, key)
+    return root
+
+def search(root, key):
+    while root and root.key != key:
+        root = root.left if key < root.key else root.right
+    return root is not None
+
+def inorder(r):                            # sorted order
+    return inorder(r.left) + [r.key] + inorder(r.right) if r else []`,
+avl:`def height(n): return n.h if n else 0
+def update(n): n.h = 1 + max(height(n.left), height(n.right))
+def balance(n): return height(n.left) - height(n.right)
+
+def rotate_right(y):
+    x = y.left
+    y.left, x.right = x.right, y
+    update(y); update(x)
+    return x
+
+def rotate_left(x):
+    y = x.right
+    x.right, y.left = y.left, x
+    update(x); update(y)
+    return y
+
+def rebalance(n):
+    update(n)
+    if balance(n) > 1:                     # left heavy
+        if balance(n.left) < 0:
+            n.left = rotate_left(n.left)   # Left-Right case
+        return rotate_right(n)
+    if balance(n) < -1:                    # right heavy
+        if balance(n.right) > 0:
+            n.right = rotate_right(n.right)  # Right-Left case
+        return rotate_left(n)
+    return n                               # call after each insert/delete`,
+rb:`RED, BLACK = True, False   # left-leaning red-black tree (LLRB)
+
+def is_red(n): return n is not None and n.color == RED
+
+def rotate_left(h):
+    x = h.right
+    h.right, x.left = x.left, h
+    x.color, h.color = h.color, RED
+    return x
+
+def rotate_right(h):
+    x = h.left
+    h.left, x.right = x.right, h
+    x.color, h.color = h.color, RED
+    return x
+
+def insert(h, key):
+    if h is None:
+        return Node(key, RED)
+    if key < h.key: h.left = insert(h.left, key)
+    elif key > h.key: h.right = insert(h.right, key)
+    if is_red(h.right) and not is_red(h.left): h = rotate_left(h)
+    if is_red(h.left) and is_red(h.left.left): h = rotate_right(h)
+    if is_red(h.left) and is_red(h.right):     # flip colors
+        h.color, h.left.color, h.right.color = RED, BLACK, BLACK
+    return h                                   # root is set to BLACK`,
+heap:`class MaxHeap:                           # for a min-heap, flip the comparisons
+    def __init__(self):
+        self.a = []
+    def push(self, x):
+        a = self.a
+        a.append(x)
+        i = len(a) - 1
+        while i > 0 and a[i] > a[(i - 1) // 2]:   # sift up
+            a[i], a[(i - 1) // 2] = a[(i - 1) // 2], a[i]
+            i = (i - 1) // 2
+    def pop(self):
+        a = self.a
+        top, a[0] = a[0], a[-1]
+        a.pop()
+        i = 0
+        while True:                               # sift down
+            l, r, b = 2 * i + 1, 2 * i + 2, i
+            if l < len(a) and a[l] > a[b]: b = l
+            if r < len(a) and a[r] > a[b]: b = r
+            if b == i: break
+            a[i], a[b] = a[b], a[i]
+            i = b
+        return top`,
+trie:`class TrieNode:
+    def __init__(self):
+        self.children, self.end = {}, False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
+    def insert(self, word):
+        node = self.root
+        for ch in word:
+            node = node.children.setdefault(ch, TrieNode())
+        node.end = True
+    def _walk(self, s):
+        node = self.root
+        for ch in s:
+            node = node.children.get(ch)
+            if node is None:
+                return None
+        return node
+    def search(self, word):
+        n = self._walk(word)
+        return n is not None and n.end
+    def starts_with(self, prefix):
+        return self._walk(prefix) is not None`,
+seg:`class SegmentTree:                         # sum, size n (iterative)
+    def __init__(self, a):
+        self.n = len(a)
+        self.t = [0] * self.n + a[:]
+        for i in range(self.n - 1, 0, -1):
+            self.t[i] = self.t[2 * i] + self.t[2 * i + 1]
+    def update(self, i, v):                   # O(log n)
+        i += self.n
+        self.t[i] = v
+        while i > 1:
+            i //= 2
+            self.t[i] = self.t[2 * i] + self.t[2 * i + 1]
+    def query(self, l, r):                    # sum of [l, r], O(log n)
+        res, l, r = 0, l + self.n, r + self.n + 1
+        while l < r:
+            if l & 1: res += self.t[l]; l += 1
+            if r & 1: r -= 1; res += self.t[r]
+            l //= 2; r //= 2
+        return res`,
+fen:`class Fenwick:                              # 1-indexed
+    def __init__(self, n):
+        self.t = [0] * (n + 1)
+    def add(self, i, delta):                  # O(log n)
+        while i < len(self.t):
+            self.t[i] += delta
+            i += i & -i                       # next responsible node
+    def prefix(self, i):                      # sum of 1..i
+        s = 0
+        while i > 0:
+            s += self.t[i]
+            i -= i & -i                       # strip the lowest set bit
+        return s
+    def range_sum(self, l, r):
+        return self.prefix(r) - self.prefix(l - 1)`,
+graph:`from collections import defaultdict
+
+class Graph:
+    def __init__(self, directed=False):
+        self.adj, self.directed = defaultdict(list), directed
+    def add_edge(self, u, v, w=1):
+        self.adj[u].append((v, w))
+        if not self.directed:
+            self.adj[v].append((u, w))
+    def neighbours(self, u):
+        return [v for v, _ in self.adj[u]]
+
+def to_matrix(g, nodes):                      # adjacency matrix
+    idx = {n: i for i, n in enumerate(nodes)}
+    m = [[0] * len(nodes) for _ in nodes]
+    for u in nodes:
+        for v, w in g.adj[u]:
+            m[idx[u]][idx[v]] = w
+    return m`,
+hchain:`class HashTable:                           # separate chaining
+    def __init__(self, m=7):
+        self.m = m
+        self.t = [[] for _ in range(m)]
+    def put(self, key, val):
+        bucket = self.t[hash(key) % self.m]
+        for pair in bucket:
+            if pair[0] == key:
+                pair[1] = val                 # update existing key
+                return
+        bucket.append([key, val])             # collision: chain grows
+    def get(self, key):
+        for k, v in self.t[hash(key) % self.m]:
+            if k == key:
+                return v
+        return None`,
+hprobe:`DELETED = object()                         # tombstone
+
+class ProbingTable:                           # linear: step = i, quadratic: i * i
+    def __init__(self, m=7, quad=False):
+        self.m, self.quad = m, quad
+        self.t = [None] * m
+    def _slot(self, key, i):
+        return (hash(key) + (i * i if self.quad else i)) % self.m
+    def put(self, key, val):
+        free = None
+        for i in range(self.m):
+            s = self._slot(key, i)
+            c = self.t[s]
+            if c is None or c is DELETED:
+                free = s if free is None else free
+                if c is None:
+                    break
+            elif c[0] == key:
+                self.t[s] = (key, val)
+                return
+        if free is None:
+            raise OverflowError("no free slot")
+        self.t[free] = (key, val)`};
+const D={};
+const dd=(id,n,g,t,o,def,use,cx,pro,con,code,mis)=>{D[id]={n,g,t,o,def,use,cx,pro,con,code,mis}};
+const LG='Linear',NL='Non-linear',GG='Graph structures',HG='Hashing',GX=['O(1) with a list','O(E) with a list','O(V+E)','O(V+E) list, O(V²) matrix'];
+dd('arr','Array',LG,'arr',{},'A fixed-size block of memory holding items side by side. Every item is reached directly by its index.','Look-ups by position, tables, buffers, and the base of almost every other structure.',['O(n) (shifts items)','O(n) (shifts items)','O(n); O(1) by index','O(n)'],'Instant access by index;Compact and cache-friendly','Size is fixed;Insert or delete in the middle shifts items','arr','Forgetting that indexes start at 0 and that insert and delete shift every later item.');
+dd('dyn','Dynamic Array',LG,'arr',{dyn:1},'An array that grows by itself. When it is full it allocates a bigger array, usually twice the size, and copies the items. Python’s list works this way.','Python lists, Java ArrayList, C++ vector.',['O(1) at the end (amortized)','O(n)','O(n)','O(n)'],'Grows on demand;O(1) access by index;Amortized O(1) append','Occasional O(n) copy when it grows;Unused capacity wastes memory','arr','Assuming every append costs O(1). The resize step costs O(n); only the average is O(1).');
+dd('sll','Singly Linked List',LG,'list',{kind:'single'},'A chain of nodes. Each node holds a value and a pointer to the next node. The first node is the head.','Fast insert at the front, building stacks and queues, memory that grows one node at a time.',['O(1) at head, O(n) at tail','O(n)','O(n)','O(n)'],'O(1) insert at the head;No resizing or shifting','No random access;Extra memory for pointers','list','Overwriting head before linking the new node, which loses the rest of the list.');
+dd('dll','Doubly Linked List',LG,'list',{kind:'double'},'Each node points to both the next and the previous node, so you can walk in either direction.','Browser history, undo and redo, LRU caches.',['O(1) at head or tail','O(1) given the node','O(n)','O(n)'],'Walk both ways;O(1) delete when you hold the node','Two pointers per node;More links to keep consistent','list','Updating next but forgetting prev.');
+dd('cll','Circular Linked List',LG,'list',{kind:'circ'},'The last node points back to the head, so the list forms a loop with no null at the end.','Round-robin scheduling, repeating playlists.',['O(1) with a tail pointer','O(n)','O(n)','O(n)'],'Can cycle forever;Any node can be the starting point','Easy to create endless loops;Traversal must stop when it returns to the start','list','Looping with “while node is not None”, which never ends on a circular list.');
+dd('stack','Stack',LG,'lin',{kind:'stack'},'A last-in, first-out (LIFO) list. You add (push) and remove (pop) only at the top, like a pile of plates.','Undo, the function call stack, bracket matching, DFS.',['O(1) push','O(1) pop','O(n)','O(n)'],'Push and pop are O(1);Very simple','Only the top item is reachable','stack','Popping from an empty stack (underflow).');
+dd('queue','Queue',LG,'lin',{kind:'queue'},'A first-in, first-out (FIFO) line. Add (enqueue) at the rear and remove (dequeue) at the front.','Task scheduling, BFS, printer queues.',['O(1) enqueue','O(1) dequeue','O(n)','O(n)'],'Fair ordering;O(1) operations','Only the ends are reachable','queue','Using list.pop(0) in Python, which is O(n). Use collections.deque.');
+dd('cq','Circular Queue',LG,'lin',{kind:'cq'},'A queue in a fixed array where the rear wraps around to index 0 after the last slot, so freed space is reused.','Streaming buffers, keyboard input, fixed-size logs.',['O(1)','O(1)','O(n)','O(n) fixed'],'No wasted space after dequeues;O(1) operations','Fixed capacity','cq','Using front == rear for both “empty” and “full”. Keep a size counter.');
+dd('deque','Deque',LG,'lin',{kind:'deque'},'A double-ended queue. You can add or remove at both the front and the rear in O(1).','Sliding-window problems, palindrome checks, work stealing.',['O(1) at both ends','O(1) at both ends','O(n)','O(n)'],'Flexible: works as a stack or a queue','No fast access in the middle','deque','Using a plain list, where inserting at index 0 is O(n).');
+dd('bt','Binary Tree',NL,'bt',{},'A tree where every node has at most two children, called left and right. Here it is filled level by level (a complete binary tree). Try the three traversals.','Expression trees, decision trees, the base of BSTs and heaps.',['O(1) with an array','O(n)','O(n)','O(n)'],'Natural for hierarchies;Foundation for many trees','No ordering rule, so search is O(n)','bt','Mixing up inorder, preorder and postorder: the name says when the node itself is visited.');
+dd('bst','Binary Search Tree',NL,'tree',{kind:'bst'},'A binary tree where everything in the left subtree is smaller than the node and everything in the right subtree is larger. Inorder traversal gives sorted order.','Ordered sets and maps, range queries, sorted data.',['O(h)','O(h)','O(h)','O(n)'],'Sorted order from inorder;O(log n) when balanced','Sorted input makes a chain, so height h becomes n','bst','Inserting sorted data into a plain BST and expecting O(log n). Try 1, 2, 3, 4, 5.');
+dd('avl','AVL Tree',NL,'tree',{kind:'avl'},'A BST that keeps itself balanced: at every node the left and right heights differ by at most 1. It rotates after inserts and deletes to restore this. Each node shows its height (h) and balance factor (bf).','Databases and indexes where reads far outnumber writes.',['O(log n)','O(log n)','O(log n)','O(n)'],'Guaranteed O(log n);Very fast look-ups','More rotations than red-black trees;Extra height field per node','avl','Forgetting the double rotations (Left-Right and Right-Left).');
+dd('rb','Red-Black Tree',NL,'tree',{kind:'rb'},'A BST where every node is red or black, with rules that keep the longest path at most twice the shortest. This page uses the left-leaning variant and supports insert and search.','Standard libraries: C++ std::map, Java TreeMap.',['O(log n)','O(log n)','O(log n)','O(n)'],'Guaranteed O(log n);Fewer rotations than AVL','Harder to implement than AVL, especially delete','rb','Making the root red. The root is always black.');
+dd('maxh','Max Heap',NL,'heap',{kind:'max'},'A complete binary tree stored in an array where every parent is larger than or equal to its children, so the maximum is always at the root.','Priority queues, heap sort, top-k problems.',['O(log n)','O(log n) (extract)','O(n)','O(n)'],'Maximum in O(1);Compact array storage','Searching is O(n);Not fully sorted','heap','Mixing up index formulas: parent = (i−1)//2, children = 2i+1 and 2i+2.');
+dd('minh','Min Heap',NL,'heap',{kind:'min'},'The same idea with the order flipped: every parent is smaller than or equal to its children, so the minimum is at the root.','Dijkstra’s algorithm, event simulation, merging sorted lists.',['O(log n)','O(log n) (extract)','O(n)','O(n)'],'Minimum in O(1);Compact array storage','Searching is O(n);Not fully sorted','heap','Expecting the array to be sorted. A heap only orders parents against children.');
+dd('trie','Trie',NL,'trie',{},'A tree where each edge is a letter, so words that share a prefix share a path. Green nodes mark where a word ends.','Autocomplete, spell check, IP routing.',['O(L)','O(L)','O(L)','O(total letters)'],'Prefix search in O(L);No hashing needed','Uses a lot of memory','trie','Forgetting to mark the end: “car” is not a word if only “cart” was inserted. L is the word length.');
+dd('seg','Segment Tree',NL,'seg',{},'A tree where each node stores the sum of a range of the array. Range queries and point updates both take O(log n). Indexes are inclusive and start at 0.','Range sum, min or max queries with updates.',['O(log n) update','–','O(log n) query','O(n)'],'Fast queries and updates;Works for sum, min, max, gcd','More memory than the array;More code than a Fenwick tree','seg','Off-by-one errors in ranges. Decide early whether ranges are inclusive.');
+dd('fen','Fenwick Tree',NL,'fen',{},'A Fenwick tree (Binary Indexed Tree) keeps partial sums in one array so prefix sums and updates take O(log n). Index i covers the last lowbit(i) items ending at i.','Prefix sums with updates, counting inversions.',['O(log n) update','–','O(log n) query','O(n)'],'Tiny code;Only O(n) memory','Best for sums (invertible operations);Less flexible than a segment tree','fen','Using index 0. A Fenwick tree is 1-indexed.');
+dd('dg','Directed Graph',GG,'gds',{dir:1},'A graph where each edge has a direction. An edge A→B lets you go from A to B but not back.','Web links, task dependencies, one-way streets.',GX,'Models one-way relations;Basis for topological sort','A→B does not imply B→A','graph','Adding an edge in only one direction when the relation is two-way (or both when it is one-way).');
+dd('ug','Undirected Graph',GG,'gds',{},'A graph where edges have no direction: A—B means you can travel both ways, so the matrix is symmetric.','Friendships, road networks, connected components.',GX,'Simple to model symmetric relations;Matrix is symmetric','Each edge is stored twice in the list','graph','Storing only one direction in the adjacency list.');
+dd('wg','Weighted Graph',GG,'gds',{wt:1},'A graph where each edge carries a number (weight), such as distance or cost. Add edges like A-B:7.','Maps, routing (Dijkstra), network costs.',GX,'Models costs and distances','Needs weighted algorithms','graph','Using BFS for shortest paths on a weighted graph.');
+dd('uwg','Unweighted Graph',GG,'gds',{},'A graph where every edge counts the same. The matrix holds 1 for an edge and 0 for none.','Social networks, mazes (BFS finds the fewest edges).',GX,'Simplest model;BFS gives shortest paths','No costs on edges','graph','Treating an unweighted graph as weighted with random numbers.');
+dd('mat','Adjacency Matrix',GG,'gds',{wt:1},'A V×V table where cell [u][v] says whether an edge exists, or its weight. Checking any edge takes O(1).','Dense graphs, Floyd-Warshall.',['O(1)','O(1)','O(1) edge check','O(V²)'],'O(1) edge check;Easy to code','O(V²) memory even when there are few edges','graph','Using a matrix for a huge sparse graph.');
+dd('adjl','Adjacency List',GG,'gds',{},'For each node, a list of its neighbours. Memory grows with V+E, so it suits sparse graphs best.','BFS, DFS, Dijkstra on sparse graphs.',['O(1)','O(degree)','O(degree) edge check','O(V+E)'],'Memory proportional to V+E;Fast neighbour loops','Edge check is not O(1)','graph','Forgetting to add the reverse edge in an undirected graph.');
+const HX=['O(1) average','O(1) average','O(1) average','O(n)'];
+dd('ht','Hash Table',HG,'hash',{mode:'chain'},'A table that turns a key into an array index with a hash function, so look-ups are O(1) on average. This one has 7 slots and uses chaining for collisions.','Caches, symbol tables, counting.',HX,'Very fast average look-ups','Unordered;Worst case O(n) if many keys collide','hchain','Assuming two keys never share a slot. Collisions always need a plan.');
+dd('hm','Hash Map',HG,'hash',{mode:'chain',map:1,fb:'value'},'A hash table that stores key → value pairs. Python’s dict is a hash map. Type the key, then the value.','Dictionaries, caches, indexes.',HX,'Fast lookup by key;Flexible values','Unordered;Needs hashable keys','hchain','Using a changeable object (like a list) as a key.');
+dd('hs','Hash Set',HG,'hash',{mode:'chain'},'A hash table that stores only keys and ignores duplicates. Python’s set is a hash set.','Removing duplicates, fast membership checks.',HX,'O(1) membership test;Removes duplicates','Unordered;No values','hchain','Expecting items to come out in insertion order.');
+dd('coll','Collision Handling',HG,'hash',{mode:'chain',pick:1},'A collision happens when two keys hash to the same slot. The two main fixes are chaining (a list per slot) and open addressing (probe for another slot). Switch the method with the menu.','Every real hash table must handle collisions.',HX,'Chaining never fills up;Probing has no extra lists','Chaining uses extra memory;Probing clusters as it fills','hchain','Ignoring the load factor. Performance drops as the table fills up.');
+dd('lp','Linear Probing',HG,'hash',{mode:'lin'},'Open addressing: on a collision, try the next slot (i+1, i+2, …). Deleted slots get a marker so later probes keep going.','Cache-friendly hash tables.',HX,'Simple;Good cache behaviour','Clusters of filled slots build up','hprobe','Emptying a slot on delete. That breaks the probe chain; use a marker.');
+dd('qp','Quadratic Probing',HG,'hash',{mode:'quad'},'Open addressing: on a collision, try slots i+1², i+2², i+3², … This spreads items out and reduces clustering.','Hash tables that want fewer clusters.',HX,'Less clustering than linear probing','May not reach every slot unless the table size and load are chosen well','hprobe','Letting the table fill past half full, when the probe sequence can miss free slots.');
+dd('chn','Chaining',HG,'hash',{mode:'chain'},'Each slot holds a list of every key that hashes there, so colliding keys simply join the chain.','Java HashMap, many language libraries.',HX,'Never fills up;Simple delete','Extra memory for lists;Long chains slow look-ups','hchain','Letting chains grow long. Resize the table when the load factor gets high.');
+/* DS-END */
+
+const T=k=>k.startsWith('ds_')?{n:D[k.slice(3)].n,h:'d-'+k.slice(3),c:D[k.slice(3)].g}:{n:A[k].n,h:'a-'+k,c:A[k].cat};
+const allT=()=>[...Object.keys(D).map(k=>'ds_'+k),...Object.keys(A)];
+const PB='<button id=rs>⏮ Restart</button><button id=pv>◀ Prev</button><button id=pl class=pri>▶ Play</button><button id=nx title="Go forward one event">Next ▶|</button><button id=nm title="Skip comparisons and jump to the next change or result">Next step ⏭</button>';
+function copy(t,b){const ok=()=>{b.textContent='Copied'};const fb=()=>{try{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();ok()}catch(e){b.textContent='Select the code and copy manually'}};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+function wire(){$('#nx').onclick=()=>{stop();step(1)};$('#pv').onclick=()=>{stop();step(-1)};$('#nm').onclick=()=>{stop();major()};$('#rs').onclick=()=>{stop();S.i=0;draw()};$('#sp').oninput=e=>{S.spd=+e.target.value;if(S.t){stop();play()}};$('#pl').onclick=()=>S.t?stop():play()}
+function major(){const n=S.ev.length;if(S.i>=n-1)return;let j=S.i+1;while(j<n-1&&S.ev[j].t==='c')j++;S.i=j;bump(p=>{p.steps++});draw()}
+function ds(id){const d=D[id],m=M[d.t],o=Object.assign({},d.o);S={ev:[],i:0,t:null,spd:5,id,ds:1};const key='ds_'+id;
+ bump(p=>{p.visited[key]=1;p.recent=[key,...p.recent.filter(x=>x!==key)].slice(0,6)});nav('d-'+id);
+ let st=m.init(o);const ops=typeof m.ops==='function'?m.ops(o):m.ops,cx=d.cx;
+ $('#main').innerHTML=`<div class=crumb>Data structures / ${d.g} / ${d.n}</div><h1>${d.n}</h1><p style="max-width:68ch">${d.def}</p>
+ <div class=card><h2>Operate on it</h2><div class=row><input type=text id=fa aria-label="Value or first number" placeholder="Value / 1st number" size=16><input type=text id=fb aria-label="Index or second number" placeholder="${o.fb||'Index / 2nd number'}" size=16>${o.pick?'<select id=md aria-label="Collision method"><option value=chain>Chaining</option><option value=lin>Linear probing</option><option value=quad>Quadratic probing</option></select>':''}</div>
+ <div class=row id=opb style="margin-top:8px">${ops.map(x=>`<button data-op="${x[1]}">${x[0]}</button>`).join('')}<button id=dr>Reset structure</button></div><div class=err id=er></div></div>
+ <div class=card style="margin-top:14px"><div class=row style="justify-content:space-between"><div class=row>${PB}</div><label class=mut>Speed <input type=range id=sp min=1 max=10 value=5></label><span id=cnt class=mut></span></div><div id=vis style="margin-top:10px"></div><div class=msg id=msg></div><div class=row id=met></div><h3 style="margin-top:12px">Step history</h3><div class=log id=log></div></div>
+ <div class="grid g2" style="margin-top:14px"><div class=card><h2>Where it is used</h2><p>${d.use}</p><h3>Common mistake</h3><p>${d.mis}</p></div>
+ <div class=card><h2>Complexity</h2><table><tr><td>Insert / add</td><td>${cx[0]}</td></tr><tr><td>Delete / remove</td><td>${cx[1]}</td></tr><tr><td>Search / access</td><td>${cx[2]}</td></tr><tr><td>Space</td><td>${cx[3]}</td></tr></table></div>
+ <div class=card><h2>Advantages</h2><ul>${d.pro.split(';').map(x=>'<li>'+x+'</li>').join('')}</ul><h2 style="margin-top:12px">Disadvantages</h2><ul>${d.con.split(';').map(x=>'<li>'+x+'</li>').join('')}</ul></div>
+ <div class=card><h2>Python</h2><pre>${hl(PY[d.code])}</pre><div class=row style="margin-top:8px"><button id=cp>Copy code</button></div></div></div>`;
+ wire();$('#cp').onclick=()=>copy(PY[d.code],$('#cp'));
+ const show=mm=>{stop();S.ev=[{html:m.rd(st,[],o),m:mm,t:'i'}];S.i=0;draw()};
+ show('Current state. Pick an operation, and the steps play automatically.');
+ $('#dr').onclick=()=>{st=m.init(o);$('#er').textContent='';show('Structure reset to its starting state.')};
+ if($('#md'))$('#md').onchange=e=>{o.mode=e.target.value;st=m.init(o);$('#er').textContent='';show('Switched to '+e.target.selectedOptions[0].text+'. The table was reset.')};
+ $('#opb').onclick=e=>{const b=e.target.closest('[data-op]');if(!b)return;stop();const ev=[],F=(mm,t,h)=>ev.push({html:m.rd(st,h||[],o),m:mm,t});
+  try{$('#er').textContent='';F('Start: '+b.textContent,'i');m.run(st,b.dataset.op,$('#fa').value.trim(),$('#fb').value.trim(),F,o)}catch(x){$('#er').textContent=x.message;if(ev.length>1){S.ev=ev;S.i=ev.length-1;draw()}return}
+  S.ev=ev;S.i=0;bump(p=>{p.runs++});draw();play()}}
+
+/* ---------- views ---------- */
+const NAV=[['dash','Dashboard'],['cx','Complexity analyzer'],['cmp','Compare algorithms'],['bm','Bookmarks'],['quiz','Quiz center'],['set','Settings']];
+function nav(cur){const p=P();let h='<div class=logo>Algo<b>Verse</b></div><input type=search id=q placeholder="Search topics or O(n log n)  ( / )" aria-label="Search topics" style="width:100%;margin:0 0 6px"><div id=qr></div><a href="#dash" class="'+(cur==='dash'?'on':'')+'">Dashboard</a>';
+ const grp=(t,items)=>{h+=`<details ${items.some(x=>x[0]===cur)?'open':''}><summary>${t}</summary>`+items.map(([id,n,dn])=>`<a href="#${id}" class="${cur===id?'on':''}">${n}${dn?' ✓':''}</a>`).join('')+'</details>'};
+ [['Linear','Data structures: linear'],['Non-linear','Data structures: trees and heaps'],['Graph structures','Data structures: graphs'],['Hashing','Data structures: hashing']].forEach(([g,t])=>grp(t,Object.keys(D).filter(k=>D[k].g===g).map(k=>['d-'+k,D[k].n,p.visited['ds_'+k]])));
+ GROUPS.forEach(g=>grp('Algorithms: '+g.toLowerCase(),Object.keys(A).filter(k=>A[k].cat===g).map(k=>['a-'+k,A[k].n,p.visited[k]])));
+ h+='<div class=grp>Tools</div>';NAV.slice(1).forEach(([i,t])=>h+=`<a href="#${i}" class="${cur===i?'on':''}">${t}</a>`);$('#nav').innerHTML=h;bindQ()}
+function streak(p){let s=0,d=new Date();while(p.days[d.toISOString().slice(0,10)]){s++;d.setDate(d.getDate()-1)}return s}
+function dash(){const p=P(),AL=allT(),tot=AL.length,vis=AL.filter(k=>p.visited[k]).length,acc=p.q.a?Math.round(100*p.q.c/p.q.a)+'%':'–';
+ const wk=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);wk.push([d.toLocaleDateString('en',{weekday:'short'}),p.days[k]||0])}const mx=Math.max(1,...wk.map(x=>x[1]));
+ const next=AL.filter(k=>!p.visited[k]).slice(0,3);
+ $('#main').innerHTML=`<div class=crumb>Home / Dashboard</div><h1>Welcome to AlgoVerse</h1><p class=mut style="max-width:60ch">Understand algorithms by watching them run. Every animation here is replayed from the real execution of the algorithm on your input.</p>
+ <div class="grid g4"><div class="card stat"><b>${vis}/${tot}</b><span>Topics studied</span></div><div class="card stat"><b>${streak(p)}</b><span>Day streak</span></div><div class="card stat"><b>${p.runs}</b><span>Visualizations run</span></div><div class="card stat"><b>${Math.round(p.secs/60)}m</b><span>Learning time</span></div><div class="card stat"><b>${acc}</b><span>Quiz accuracy (${p.q.a} answered)</span></div></div>
+ <div class="grid g2" style="margin-top:14px"><div class=card><h2>Weekly activity</h2><div class=stage style="height:140px">${wk.map(([d,n])=>`<div class=bar style="height:${Math.max(3,n/mx*100)}%;background:var(--v)"><i>${n||''}</i></div>`).join('')}</div><div class=row style="justify-content:space-around;font-size:.75rem" >${wk.map(x=>`<span class=mut>${x[0]}</span>`).join('')}</div></div>
+ <div class=card><h2>Continue learning</h2>${p.recent.length?p.recent.filter(k=>AL.includes(k)).slice(0,4).map(k=>{const t=T(k);return `<p><a style="color:var(--c)" href="#${t.h}">${t.n}</a> <span class=tag>${t.c}</span></p>`}).join(''):'<p class=mut>Nothing yet. Open any topic to start.</p>'}
+ <h3>Recommended next</h3>${next.length?next.map(k=>{const t=T(k);return `<a class=tag style="margin-right:6px;color:var(--c)" href="#${t.h}">${t.n}</a>`}).join(''):'<span class=mut>You have studied everything available.</span>'}</div></div>
+ <div class=card style="margin-top:14px"><h2>Quick start</h2>${(()=>{const k=AL[Math.floor(Date.now()/864e5)%AL.length],t=T(k);return `<p class=mut>Topic of the day: <a style="color:var(--c)" href="#${t.h}">${t.n}</a></p>`})()}<div class=row><a href="#d-bst"><button class=pri>Data structures</button></a><a href="#a-bubble"><button class=pri>Sorting visualizer</button></a><a href="#a-dijkstra"><button class=pri>Shortest paths</button></a><a href="#cx"><button>Growth of complexity</button></a><button id=rnd>Random algorithm</button></div></div>`;
+ $('#rnd').onclick=()=>{const ks=allT();location.hash=T(ks[Math.random()*ks.length|0]).h}}
+
+let S={ev:[],i:0,t:null,spd:5,id:null,g:null};
+function algo(id){const a=A[id];if(!a){location.hash='dash';return}S={ev:[],i:0,t:null,spd:5,id,g:null};
+ bump(p=>{p.visited[id]=1;p.recent=[id,...p.recent.filter(x=>x!==id)].slice(0,6)});nav('a-'+id);
+ const def=a.k==='graph'?'A-B:4\nA-C:2\nB-C:1\nB-D:5\nC-D:8\nC-E:10\nD-E:2':'';
+ $('#main').innerHTML=`<div class=crumb>Algorithms / ${a.cat} / ${a.n}</div><h1>${a.n}</h1>
+ <div class=card><h2>Try it with your own input</h2><div class=row>${a.k==='dp'?a.f.map(f=>`<label class=mut>${f[0]}<br><input type=text class=dpf value="${f[1]}" size=18></label>`).join(''):a.k==='graph'?`<textarea id=gin rows=5 cols=18 aria-label="Edges">${def}</textarea><div><label class=mut>Start node<br><input id=st type=text value=A size=4></label></div>`:`<input type=text id=inp aria-label="Numbers separated by commas" value="${a.k==='sort'?'38, 12, 27, 5, 44, 19, 8':'4, 8, 15, 16, 23, 42'}">${a.k==='search'?'<label class=mut>Target <input id=tg type=text size=4 value=23></label>':''}<button id=rd>Random</button>`}<button class=pri id=go>Visualize</button><button id=clr>Clear</button></div><div class=err id=er></div>
+ ${a.k==='dp'?'<div class=mut style="font-size:.82rem">'+a.hint+'</div>':a.k==='graph'?'<div class=mut style="font-size:.82rem">One edge per line as NodeA-NodeB:weight. Edges are undirected.</div>':'<div class=mut style="font-size:.82rem">Up to 40 whole numbers between −999 and 999, separated by commas.</div>'}</div>
+ <div class="card" style="margin-top:14px"><div class=row style="justify-content:space-between"><div class=row>${PB}</div><label class=mut>Speed <input type=range id=sp min=1 max=10 value=5></label><span id=cnt class=mut></span></div>
+ <div id=vis style="margin-top:10px"><div class="stage"><span class=mut style="margin:auto;padding:8px">Press Visualize to begin.</span></div></div><div class=msg id=msg>Enter an input and press Visualize.</div>
+ <div class=row id=met></div><h3 style="margin-top:12px">Step history</h3><div class=log id=log></div></div>
+ <div class="grid g2" style="margin-top:14px"><div class=card><h2>What it is</h2><p>${a.def}</p><h3>Why it exists</h3><p>${a.why}</p><h3>When to use it</h3><p>${a.use}</p></div>
+ <div class=card><h2>Complexity</h2><table><tr><td>Best</td><td>${a.b}</td></tr><tr><td>Average</td><td>${a.a}</td></tr><tr><td>Worst</td><td>${a.w}</td></tr><tr><td>Space</td><td>${a.sp}</td></tr>${a.k==='sort'?`<tr><td>Stable</td><td>${a.stable}</td></tr><tr><td>In place</td><td>${a.inpl}</td></tr>`:''}</table><p class=mut style="font-size:.88rem">${a.why2}</p></div>
+ <div class=card><h2>Advantages</h2><ul>${a.pro.map(x=>'<li>'+x+'</li>').join('')}</ul><h2 style="margin-top:12px">Disadvantages</h2><ul>${a.con.map(x=>'<li>'+x+'</li>').join('')}</ul></div>
+ <div class=card><h2>Python</h2><pre id=code>${hl(CODE[id])}</pre><div class=row style="margin-top:8px"><button id=cp>Copy code</button><button id=cm>Hide comments</button></div></div></div>`;
+ const err=m=>$('#er').textContent=m||'';
+ $('#go').onclick=()=>{err();try{let ev;if(a.k==='dp')ev=dpEv(id,[...document.querySelectorAll('.dpf')].map(x=>x.value.trim()));else if(a.k==='graph'){const g=parseGraph($('#gin').value);ev=graphEv(id,g,$('#st').value.trim());S.g=g}else{const raw=$('#inp').value.split(',').map(s=>s.trim()).filter(Boolean);if(!raw.length)throw Error('Enter at least one number.');if(raw.length>40)throw Error('Use at most 40 numbers.');const v=raw.map(Number);if(v.some(x=>!Number.isInteger(x)||Math.abs(x)>999))throw Error('Every value must be a whole number from −999 to 999.');
+   if(a.k==='sort')ev=sortEv(id,v);else{const t=Number($('#tg').value);if(!Number.isInteger(t))throw Error('Target must be a whole number.');const arr=['binary','jump','interp'].includes(id)?v.slice().sort((x,y)=>x-y):v;ev=searchEv(id,arr,t)}}
+  stop();S.ev=ev;S.i=0;bump(p=>{p.runs++});draw()}catch(e){err(e.message)}};
+ if($('#rd'))$('#rd').onclick=()=>{$('#inp').value=Array.from({length:10},()=>1+Math.random()*60|0).join(', ')};
+ $('#clr').onclick=()=>{stop();S.ev=[];$('#er').textContent='';if($('#inp'))$('#inp').value='';if($('#gin'))$('#gin').value='';$('#vis').innerHTML='<div class=stage><span class=mut style="margin:auto;padding:8px">Cleared. Enter a new input.</span></div>';$('#log').innerHTML='';$('#met').innerHTML='';$('#cnt').textContent=''};
+ wire();
+ $('#cp').onclick=()=>copy(CODE[id],$('#cp'));
+ let hide=false;$('#cm').onclick=()=>{hide=!hide;$('#code').innerHTML=hl(hide?CODE[id].replace(/\s+#.*$/gm,''):CODE[id]);$('#cm').textContent=hide?'Show comments':'Hide comments'};
+ $('#go').click()}
+function stop(){if(S.t){clearInterval(S.t);S.t=null}const b=$('#pl');if(b)b.textContent='▶ Play'}
+function play(){if(!S.ev.length)return;if(S.i>=S.ev.length-1)S.i=0;$('#pl').textContent='❚❚ Pause';S.t=setInterval(()=>{if(!step(1))stop()},1100-S.spd*100)}
+function step(d){const n=S.i+d;if(n<0||n>=S.ev.length)return false;S.i=n;bump(p=>{p.steps++});draw();return n<S.ev.length-1}
+function draw(){const a=A[S.id]||{},e=S.ev[S.i];if(!e)return;let h='';
+ if(S.ds)h='<div class=dsv>'+e.html+'</div>';else if(a.k==='dp')h=dpTable(e);else if(a.k==='graph'){const {N,E}=S.g,pos={};N.forEach((n,i)=>{const t=2*Math.PI*i/N.length-Math.PI/2;pos[n]=[300+210*Math.cos(t),160+120*Math.sin(t)]});
+  h='<svg class=gr viewBox="0 0 600 320" role=img aria-label="Graph state">'+E.map(([u,v,w])=>{const k=u+'|'+v,r=v+'|'+u,on=e.h.includes(k)||e.h.includes(r),tr=e.tree.includes(k)||e.tree.includes(r);const[x1,y1]=pos[u],[x2,y2]=pos[v];return `<line x1=${x1} y1=${y1} x2=${x2} y2=${y2} stroke="${on?'#22D3EE':tr?'#34D399':'#4B5675'}" stroke-width="${on||tr?3.5:1.6}" /><text x=${(x1+x2)/2} y=${(y1+y2)/2-4} fill="#8B93A7" font-size=11 text-anchor=middle>${w}</text>`}).join('')+
+  N.map(n=>{const [x,y]=pos[n],c=e.cur===n?'#22D3EE':e.vis.includes(n)?'#34D399':'#1B2236';const dd=e.dist[n];return `<circle cx=${x} cy=${y} r=20 fill="${c}" stroke="#8B5CF6" stroke-width="2" /><text x=${x} y=${y+5} text-anchor=middle fill="${c==='#1B2236'?'#E6E9F2':'#06210f'}" font-weight=700>${n}</text>${dd!==undefined?`<text x=${x} y=${y-27} text-anchor=middle fill="#FBBF24" font-size=12>${dd===Infinity?'∞':dd}</text>`:''}`}).join('')+'</svg>'}
+ else{const mx=Math.max(1,...e.a.map(Math.abs));h='<div class=stage>'+e.a.map((v,i)=>{let c='bar';if(e.s.includes(i))c+=a.k==='search'?' f':' d';else if(e.h.includes(i))c+=' h';if(e.lo!==undefined&&(i<e.lo||i>e.hi))c+=' x';return `<div class="${c}" style="height:${Math.max(4,Math.abs(v)/mx*88)}%">${e.a.length<=24?'<i>'+v+'</i>':''}</div>`}).join('')+'</div>'}
+ $('#vis').innerHTML=h;$('#msg').textContent=e.m;$('#cnt').textContent='Step '+S.i+' / '+(S.ev.length-1);
+ const upto=S.ev.slice(0,S.i+1),c=upto.filter(x=>x.t==='c').length,w=upto.filter(x=>x.t==='w').length;
+ const ak=S.ds?'ds':a.k;$('#met').innerHTML=`<span class=tag>${ak==='graph'?'Edge checks':ak==='ds'?'Checks':'Comparisons'}: ${c}</span>${ak==='sort'||ak==='ds'||ak==='dp'?`<span class=tag>${ak==='ds'?'Changes':ak==='dp'?'Cells filled':'Swaps/writes'}: ${w}</span>`:''}${ak==='graph'?`<span class=tag>Visited: ${e.vis.length}</span>`:''}`;
+ $('#log').innerHTML=S.ev.map((x,i)=>`<div data-i=${i} class="${i===S.i?'on':''}">${i}. ${esc(x.m)}</div>`).join('');const on=$('#log .on');if(on)on.scrollIntoView({block:'nearest'});
+ $('#log').onclick=ev=>{const i=ev.target.dataset.i;if(i!==undefined){stop();S.i=+i;draw()}}}
+
+function cx(){nav('cx');const F={'O(1)':n=>1,'O(log n)':n=>Math.log2(n),'O(n)':n=>n,'O(n log n)':n=>n*Math.log2(n),'O(n²)':n=>n*n,'O(n³)':n=>n**3,'O(2ⁿ)':n=>2**n,'O(n!)':n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r}},col=['#8B93A7','#34D399','#22D3EE','#60A5FA','#8B5CF6','#F472B6','#FBBF24','#F87171'],keys=Object.keys(F);
+ $('#main').innerHTML=`<div class=crumb>Tools / Complexity analyzer</div><h1>Complexity analyzer</h1><p class=mut style="max-width:62ch">Big O describes how work grows as the input size n grows. Drag n and watch which curves explode. Lines are clipped at the top of the chart.</p>
+ <div class=card><div class=row><label>n = <b id=nv>10</b> <input type=range id=n min=2 max=20 value=10></label>${keys.map((k,i)=>`<label style="color:${col[i]}"><input type=checkbox data-k="${k}" checked> ${k}</label>`).join('')}</div><canvas id=cv width=900 height=360 style="width:100%;margin-top:10px;background:var(--code);border-radius:10px" role=img aria-label="Growth curves"></canvas></div>
+ <div class=card style="margin-top:14px"><h2>Operations at this n</h2><div style="overflow-x:auto"><table id=tb></table></div></div>
+ <div class=card style="margin-top:14px"><h2>How to read code</h2><ul><li><b>One loop over n items:</b> O(n)</li><li><b>Nested loops, both up to n:</b> O(n²)</li><li><b>Loops one after another:</b> add them, keep the biggest: O(n + n²) = O(n²)</li><li><b>Loop that halves or doubles its counter:</b> O(log n)</li><li><b>Recursion that splits in half and does O(n) work:</b> O(n log n) (merge sort)</li><li><b>Recursion that calls itself twice on n−1 (naive Fibonacci):</b> O(2ⁿ)</li></ul></div>`;
+ const f=v=>v>1e15?v.toExponential(1):Math.round(v*100)/100;
+ const dr=()=>{const N=+$('#n').value;$('#nv').textContent=N;const c=$('#cv'),g=c.getContext('2d'),W=c.width,H=c.height,m=30,Y=N*N*1.2;g.clearRect(0,0,W,H);g.strokeStyle='#33405c';g.fillStyle='#8B93A7';g.font='12px Inter';g.beginPath();g.moveTo(m,10);g.lineTo(m,H-m);g.lineTo(W-10,H-m);g.stroke();g.fillText('n',W-20,H-10);g.fillText('work',4,12);
+  keys.forEach((k,i)=>{if(!document.querySelector('[data-k="'+k+'"]').checked)return;g.strokeStyle=col[i];g.lineWidth=2.2;g.beginPath();let st=false;for(let x=1;x<=N;x+=.1){const y=F[k](x),px=m+(x-1)/(N-1||1)*(W-m-10),py=H-m-Math.min(y,Y)/Y*(H-m-10);if(!st){g.moveTo(px,py);st=true}else g.lineTo(px,py);if(y>Y)break}g.stroke()});
+  $('#tb').innerHTML='<tr><th>Class</th><th>Operations</th></tr>'+keys.map((k,i)=>`<tr><td style="color:${col[i]}">${k}</td><td>${f(F[k](N))}</td></tr>`).join('')};
+ $('#main').oninput=dr;dr()}
+
+const QZ=[
+['What is the worst-case time of binary search on n sorted items?',['O(n)','O(log n)','O(n log n)','O(1)'],1,'Each step halves the remaining range, so about log₂n steps.'],
+['Which sorting algorithm is stable and always O(n log n)?',['Quick sort','Selection sort','Merge sort','Heap sort'],2,'Merge sort keeps equal items in order and always splits evenly. It pays with O(n) extra space.'],
+['BFS uses which structure to remember what to visit next?',['Stack','Queue','Heap','Hash set only'],1,'A queue visits nodes in the order they were discovered, which gives level-by-level order.'],
+['Why does Dijkstra’s algorithm fail with negative edge weights?',['It cannot read negative numbers','A finished node may later get a shorter path','It runs forever on every graph','It needs a sorted graph'],1,'Dijkstra assumes a finished node’s distance can never improve. A negative edge breaks that.'],
+['What is the time complexity of this code: for i in range(n): for j in range(n): …?',['O(n)','O(2n)','O(n²)','O(log n)'],2,'n iterations of the outer loop times n iterations of the inner loop.'],
+['Which case makes quick sort (last-element pivot) take O(n²)?',['Random input','Already sorted input','All items different','Input of size 2'],1,'On sorted input the pivot is always the largest item, so splits are n−1 and 0.']];
+QZ.push(['In a max-heap stored in an array, where is the parent of index i?',['i // 2','(i − 1) // 2','2i + 1','i − 1'],1,'Children of i are 2i+1 and 2i+2, so the parent of i is (i−1)//2.'],
+['What is the average time to look up a key in a hash table?',['O(n)','O(log n)','O(1)','O(n²)'],2,'A good hash function jumps straight to the slot. Many collisions can degrade it toward O(n).'],
+['What does an AVL tree do when an insert leaves a node unbalanced?',['Deletes the node','Rotates the subtree','Rehashes all keys','Sorts the array'],1,'One or two rotations restore the height balance in O(1) per level.'],
+['Which structure is best for autocomplete by prefix?',['Stack','Heap','Trie','Queue'],2,'Words sharing a prefix share a path in a trie, so prefix lookup costs O(length).']);
+function quiz(){nav('quiz');let qi=0;const show=()=>{const p=P();const q=QZ[qi];$('#main').innerHTML=`<div class=crumb>Tools / Quiz center</div><h1>Quiz center</h1><div class=card><span class=tag>Question ${qi+1} of ${QZ.length}</span><span class=tag style="margin-left:6px">Overall ${p.q.c}/${p.q.a} correct</span><h2 style="margin-top:12px">${q[0]}</h2><div id=op>${q[1].map((o,i)=>`<button class=opt data-i=${i}>${o}</button>`).join('')}</div><div id=ex class=msg style="display:none"></div><button id=nq style="display:none" class=pri>${qi<QZ.length-1?'Next question':'Start over'}</button></div>`;
+ $('#op').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i,ok=i===q[2];document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('ok')});if(!ok)b.classList.add('bad');bump(p=>{p.q.a++;if(ok)p.q.c++});$('#ex').style.display='block';$('#ex').textContent=(ok?'Correct. ':'Not quite. ')+q[3];$('#nq').style.display='inline-block'};
+ $('#nq').onclick=()=>{qi=(qi+1)%QZ.length;show()}};show()}
+function sett(){nav('set');$('#main').innerHTML=`<div class=crumb>Tools / Settings</div><h1>Settings</h1><div class=card><h2>Theme</h2><div class=row><button id=td>Dark</button><button id=tl>Light</button></div><h2 style="margin-top:16px">Keyboard shortcuts</h2><p class=mut>On a visualizer page: <b>Space</b> play or pause, <b>→</b> next, <b>←</b> previous, <b>N</b> next step, <b>R</b> restart. <b>/</b> focuses search.</p><h2 style="margin-top:16px">Your data</h2><p class=mut>Progress is stored in this browser only.</p><button id=rst>Reset all progress</button></div>`;
+ $('#td').onclick=()=>{document.documentElement.dataset.theme='dark';LS.s('th','dark')};$('#tl').onclick=()=>{document.documentElement.dataset.theme='light';LS.s('th','light')};$('#rst').onclick=()=>{const b=$('#rst');if(!b.dataset.s){b.dataset.s=1;b.textContent='Click again to erase everything';return}save({visited:{},runs:0,steps:0,secs:0,days:{},q:{a:0,c:0},recent:[]});b.textContent='Progress erased';nav('set')}}
+
+function bindQ(){const q=$('#q');q.oninput=()=>{const t=q.value.trim().toLowerCase(),r=$('#qr');if(!t){r.innerHTML='';return}
+ const res=allT().map(k=>{const x=T(k),a=A[k]||{};return{x,h:(x.n+' '+x.c+' '+(a.b||'')+' '+(a.a||'')+' '+(a.w||'')).toLowerCase()}}).filter(o=>o.h.includes(t)).slice(0,8);
+ r.innerHTML=res.length?res.map(o=>`<a href="#${o.x.h}">${o.x.n} <span class=tag>${o.x.c}</span></a>`).join(''):'<span class=mut style="padding:6px 10px;display:block">No match</span>'}}
+function star(h){const k=h.startsWith('a-')?h.slice(2):h.startsWith('d-')?'ds_'+h.slice(2):null,t=$('#main h1');if(!k||!t)return;const b=document.createElement('button');b.style.cssText='margin-left:12px;font-size:.8rem';const on=()=>LS.g('bm',[]).includes(k),up=()=>{b.textContent=on()?'★ Bookmarked':'☆ Bookmark';b.setAttribute('aria-pressed',on())};b.onclick=()=>{const l=LS.g('bm',[]);LS.s('bm',on()?l.filter(x=>x!==k):[...l,k]);up()};up();t.appendChild(b)}
+function bm(){nav('bm');const AL=allT(),l=LS.g('bm',[]).filter(k=>AL.includes(k));$('#main').innerHTML='<div class=crumb>Home / Bookmarks</div><h1>Bookmarks</h1>'+(l.length?'<div class="grid g2">'+l.map(k=>{const t=T(k);return `<div class=card><a style="color:var(--c)" href="#${t.h}">${t.n}</a> <span class=tag>${t.c}</span></div>`}).join('')+'</div>':'<div class=card><p class=mut>No bookmarks yet. Open any topic and press ☆ Bookmark.</p></div>')}
+function cmp(){nav('cmp');const ids=Object.keys(A).filter(k=>A[k].k==='sort');
+ $('#main').innerHTML=`<div class=crumb>Tools / Compare algorithms</div><h1>Compare sorting algorithms</h1><p class=mut style="max-width:62ch">Every selected algorithm runs on the same input. The counts come from real execution, not estimates.</p>
+ <div class=card><div class=row><input type=text id=ci aria-label="Numbers" value="38, 12, 27, 5, 44, 19, 8, 31, 2, 16"><button id=cr>Random 30</button><button id=cs>Sorted 1–20</button><button id=cv>Reversed 20–1</button></div>
+ <div class=row style="margin-top:8px">${ids.map(k=>`<label><input type=checkbox value=${k} ${['bubble','merge','quick'].includes(k)?'checked':''}> ${A[k].n}</label>`).join(' ')}</div><div class=err id=ce></div><div id=co></div></div>`;
+ const run=()=>{const e=$('#ce');e.textContent='';try{const v=$('#ci').value.split(',').map(x=>x.trim()).filter(Boolean).map(Number);if(!v.length||v.length>60||v.some(x=>!Number.isInteger(x)||Math.abs(x)>999))throw Error('Enter 1 to 60 whole numbers between −999 and 999.');
+  const sel=[...document.querySelectorAll('#main input[type=checkbox]:checked')].map(x=>x.value);if(sel.length<2)throw Error('Select at least two algorithms.');
+  const rs=sel.map(k=>{const ev=sortEv(k,v);return{k,c:ev.filter(x=>x.t==='c').length,w:ev.filter(x=>x.t==='w').length,n:ev.length-1}}),best=Math.min(...rs.map(r=>r.c)),mx=Math.max(1,...rs.map(r=>r.c));
+  $('#co').innerHTML='<div style="overflow-x:auto;margin-top:10px"><table><tr><th>Algorithm</th><th>Comparisons</th><th>Swaps / writes</th><th>Steps</th><th>Average</th><th>Worst</th><th>Stable</th><th>In place</th><th>Space</th></tr>'+rs.map(r=>{const a=A[r.k];return `<tr><td>${a.n}</td><td><b>${r.c}</b>${r.c===best?' <span class=tag style="color:var(--ok)">fewest</span>':''}<div style="height:6px;border-radius:3px;margin-top:4px;width:${Math.max(2,r.c/mx*100)}%;background:var(--v)"></div></td><td>${r.w}</td><td>${r.n}</td><td>${a.a}</td><td>${a.w}</td><td>${a.stable}</td><td>${a.inpl}</td><td>${a.sp}</td></tr>`}).join('')+'</table></div><p class=mut style="font-size:.85rem">Counting sort does not compare items, so its “comparisons” are counting steps. Try sorted or reversed input to see how each algorithm’s best and worst cases differ.</p>'}catch(x){e.textContent=x.message}};
+ $('#main').oninput=run;$('#main').onclick=e=>{const m={cr:()=>Array.from({length:30},()=>1+Math.random()*99|0),cs:()=>Array.from({length:20},(_,i)=>i+1),cv:()=>Array.from({length:20},(_,i)=>20-i)}[e.target.id];if(m){$('#ci').value=m().join(', ');run()}};run()}
+addEventListener('keydown',e=>{const t=e.target.tagName;if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(t)){e.preventDefault();const q=$('#q');if(q)q.focus();return}
+ if(/INPUT|TEXTAREA|SELECT/.test(t)||!$('#pl')||(t==='BUTTON'&&e.key===' '))return;const m={' ':'#pl',ArrowRight:'#nx',ArrowLeft:'#pv',n:'#nm',r:'#rs'}[e.key];if(m){e.preventDefault();$(m).click()}});
+function route(){stop();$('#main').oninput=null;const h=(location.hash||'#dash').slice(1);if(h.startsWith('a-'))algo(h.slice(2));else if(h.startsWith('d-')&&D[h.slice(2)])ds(h.slice(2));else if(h==='cx')cx();else if(h==='cmp')cmp();else if(h==='bm')bm();else if(h==='quiz')quiz();else if(h==='set')sett();else{nav('dash');bump(()=>{});dash()}star(h);window.scrollTo(0,0)}
+const th=LS.g('th',null);if(th)document.documentElement.dataset.theme=th;
+addEventListener('hashchange',route);route();
+</script></body></html>
